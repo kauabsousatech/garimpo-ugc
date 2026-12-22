@@ -59,8 +59,20 @@ model Negocio {
   linkMaps           String?
   placeId            String?
   foto               String?
-  /// rastro, manual, api, importacao
+  /// rastro, manual, api, importacao, importacao_ugc
   origem             String    @default("manual")
+  /// pt | en
+  idioma             String    @default("pt")
+  /// BRL | USD
+  moeda              String    @default("BRL")
+  emailContato       String?
+  adLibraryUrl       String?
+  qtdAnunciosAtivos  Int?
+  produtoAlvo        String?
+  diagnosticoAds     String?
+  /// JSON serializado com 3 hooks: [{ angulo, hook, roteiro }]
+  hooksJson          String?
+  videoTesteUrl      String?
   /// ENCONTRADO | PREVIA_PRONTA | CONTATADO | RESPONDEU | FECHADO | DESCARTADO
   etapa              String    @default("ENCONTRADO")
   etapaEm            DateTime?
@@ -248,9 +260,13 @@ model Cobranca {
   descricao     String?
   /// Centavos.
   valor         Int
+  /// BRL | USD
+  moeda         String    @default("BRL")
+  /// pt | en
+  idioma        String    @default("pt")
   email         String?
   nomeCliente   String?
-  /// mercadopago | stripe | asaas | pix_manual
+  /// mercadopago | stripe | asaas | pix_manual | wise
   provedor      String
   /// ABERTA | PENDENTE | PAGA | CANCELADA | EXPIRADA
   status        String    @default("ABERTA")

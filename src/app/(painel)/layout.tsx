@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { BarraTopo } from "@/components/barra-topo";
 import { Menu } from "@/components/menu";
 import { configGeral, resumoIntegracoes } from "@/lib/config";
+import { calcularCadenciaLead } from "@/lib/cadencia";
 import { db } from "@/lib/db";
 import { exigirUsuario, fecharSessao } from "@/lib/sessao";
 
@@ -16,18 +17,35 @@ async function sair() {
 
 export default async function LayoutPainel({ children }: { children: React.ReactNode }) {
   const usuario = await exigirUsuario();
-  const [geral, resumo, naoLidas] = await Promise.all([
+  const [geral, resumo, naoLidas, contatados] = await Promise.all([
     configGeral(),
     resumoIntegracoes(),
     db.negocio.count({ where: { etapa: "RESPONDEU", conversaPausada: false } }),
+    db.negocio.findMany({
+      where: { etapa: "CONTATADO" },
+      select: {
+        id: true,
+        nome: true,
+        etapa: true,
+        idioma: true,
+        contatadoEm: true,
+        etapaEm: true,
+        eventos: { where: { tipo: "MENSAGEM_ENVIADA" }, select: { tipo: true, texto: true, criadoEm: true } },
+      },
+    }),
   ]);
+  const followUpsPendentes = contatados.filter((lead) => {
+    const p = calcularCadenciaLead(lead).proximoPasso;
+    return p && (p.status === "hoje" || p.status === "atrasado");
+  }).length;
   const grupos = [
     {
       nome: "Operação",
       itens: [
         { href: "/", nome: "Visão geral", icone: "visao" as const },
         { href: "/esteira", nome: "Esteira", icone: "esteira" as const },
-        { href: "/rastro", nome: "Rastro", icone: "rastro" as const },
+        { href: "/calendario", nome: "Calendário", conta: followUpsPendentes, icone: "calendario" as const },
+        { href: "/rastro", nome: "Importar marcas", icone: "rastro" as const },
         { href: "/oportunidades", nome: "Oportunidades", icone: "alvo" as const },
         { href: "/rastreamento", nome: "Rastreamento", icone: "cursor" as const },
         { href: "/conversas", nome: "Conversas", conta: naoLidas, icone: "conversas" as const },

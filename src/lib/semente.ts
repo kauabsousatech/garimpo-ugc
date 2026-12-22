@@ -73,9 +73,6 @@ export async function garantirModelosProntos() {
       "garimpo-gastronomia",
       "garimpo-barbearia",
       "garimpo-oficina",
-      "garimpo-academia",
-      "garimpo-arquitetura",
-      "garimpo-petshop",
       "garimpo-estetica-harmonizacao",
       "garimpo-estetica-spa",
       "garimpo-estetica-sobrancelhas",
@@ -131,6 +128,40 @@ export async function garantirModelosProntos() {
     const m = MODELOS_PRONTOS.find((x) => x.slug === "korely-bento");
     if (m) await db.modelo.updateMany({ where: { slug: m.slug }, data: { html: m.html, nome: m.nome, exemplo: JSON.stringify(m.exemplo) } });
     await db.config.upsert({ where: { chave: "modelosProntosV13" }, update: { valor: "1" }, create: { chave: "modelosProntosV13", valor: "1" } });
+  }
+  // Atualização única v16: refinamento unslop em lp-blocos, korely-clinica e korely-bento.
+  if (!(await db.config.findUnique({ where: { chave: "modelosProntosV16" } }))) {
+    for (const m of MODELOS_PRONTOS) {
+      await db.modelo.updateMany({ where: { slug: m.slug }, data: { html: m.html, nome: m.nome, exemplo: JSON.stringify(m.exemplo) } });
+    }
+    await db.config.upsert({ where: { chave: "modelosProntosV16" }, update: { valor: "1" }, create: { chave: "modelosProntosV16", valor: "1" } });
+  }
+  // Atualização única v17: redesign editorial das prévias UGC (ugc-preview-pt e ugc-preview-en).
+  if (!(await db.config.findUnique({ where: { chave: "modelosProntosV17" } }))) {
+    for (const m of MODELOS_PRONTOS) {
+      await db.modelo.updateMany({ where: { slug: m.slug }, data: { html: m.html, nome: m.nome, exemplo: JSON.stringify(m.exemplo) } });
+    }
+    await db.config.upsert({ where: { chave: "modelosProntosV17" }, update: { valor: "1" }, create: { chave: "modelosProntosV17", valor: "1" } });
+  }
+  // Limpeza única v14: remove os modelos de nichos fora do foco (academia, arquitetura, pet shop).
+  // Só apaga se nenhuma prévia usa o modelo (prévia tem onDelete: Cascade).
+  if (!(await db.config.findUnique({ where: { chave: "modelosProntosV14" } }))) {
+    for (const slug of ["garimpo-academia", "garimpo-arquitetura", "garimpo-petshop"]) {
+      const m = await db.modelo.findUnique({ where: { slug }, select: { id: true, _count: { select: { previas: true } } } });
+      if (m && m._count.previas === 0) await db.modelo.delete({ where: { id: m.id } });
+      else if (m) await db.modelo.update({ where: { id: m.id }, data: { ativo: false } });
+    }
+    await db.config.upsert({ where: { chave: "modelosProntosV14" }, update: { valor: "1" }, create: { chave: "modelosProntosV14", valor: "1" } });
+  }
+  // Limpeza única v15: remove os modelos de advocacia fora dos 5 nichos prioritários.
+  // Só apaga se nenhuma prévia usa o modelo (prévia tem onDelete: Cascade).
+  if (!(await db.config.findUnique({ where: { chave: "modelosProntosV15" } }))) {
+    for (const slug of ["korely-editorial", "garimpo-advocacia-moderna", "garimpo-advocacia-grafite", "garimpo-advocacia-precision"]) {
+      const m = await db.modelo.findUnique({ where: { slug }, select: { id: true, _count: { select: { previas: true } } } });
+      if (m && m._count.previas === 0) await db.modelo.delete({ where: { id: m.id } });
+      else if (m) await db.modelo.update({ where: { id: m.id }, data: { ativo: false } });
+    }
+    await db.config.upsert({ where: { chave: "modelosProntosV15" }, update: { valor: "1" }, create: { chave: "modelosProntosV15", valor: "1" } });
   }
   const faltam = MODELOS_PRONTOS.filter((m) => !feitos.includes(m.slug));
   if (!faltam.length) return;

@@ -1,0 +1,1012 @@
+{
+  "url": "http://127.0.0.1:61380/t/garimpo-oficina",
+  "publico": "geral",
+  "aparelho": "medio",
+  "soHero": false,
+  "total": 49.9,
+  "notaPortoes": 49.9,
+  "maxPortoes": 70,
+  "portoes": [
+    {
+      "id": "cta-360",
+      "max": 8,
+      "pontos": 8,
+      "detalhe": "a.btn \"Pedir orçamento no WhatsApp\" (detectado pelo texto (marque com data-cta=\"principal\")) · topo 545px, base 595px, dobra 640px",
+      "falhas": []
+    },
+    {
+      "id": "cta-desktop",
+      "max": 2,
+      "pontos": 2,
+      "detalhe": "a.btn.g-nav-btn \"Pedir orçamento\" · base 77px, dobra 900px",
+      "falhas": []
+    },
+    {
+      "id": "sem-rolagem-lateral",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "nenhuma",
+      "falhas": []
+    },
+    {
+      "id": "contraste",
+      "max": 7,
+      "pontos": 5.7,
+      "detalhe": "198/243 textos passam em 4.5:1 (texto grande: 3:1)",
+      "falhas": [
+        "p.hero-kicker \"Oficina mecânica · Sorocaba, SP\": 4.15:1 (mín. 4.5)",
+        "span \"C\": 4.15:1 (mín. 4.5)",
+        "span \"Pedir orçamento no WhatsApp\": 4.15:1 (mín. 4.5)",
+        "strong \"Orçamento prévio\": 3.77:1 (mín. 4.5)",
+        "strong \"Garantia real\": 3.77:1 (mín. 4.5)",
+        "strong \"Atendimento ágil\": 3.77:1 (mín. 4.5)",
+        "b \"1\": 4.15:1 (mín. 4.5)",
+        "b \"2\": 4.15:1 (mín. 4.5)",
+        "b \"3\": 4.15:1 (mín. 4.5)",
+        "span.g-stars \"★★★★★\": 3.33:1 (mín. 4.5)",
+        "blockquote \"“Explicaram exatamente o defeito, passar\": 4.15:1 (mín. 4.5)",
+        "i \"C\": 3.24:1 (mín. 4.5)"
+      ]
+    },
+    {
+      "id": "alvos",
+      "max": 4,
+      "pontos": 3.4,
+      "detalhe": "24/28 alvos no celular com ≥ 44px",
+      "falhas": [
+        "a.g-brand \"Auto Mecânica Precision\": 181×26",
+        "a \"(15) 99144-8020\": 122×20"
+      ]
+    },
+    {
+      "id": "fonte",
+      "max": 4,
+      "pontos": 1.6,
+      "detalhe": "25/64 blocos de leitura com ≥ 16px · 0 textos abaixo de 13px",
+      "falhas": [
+        "span \"Nenhum reparo é feito sem sua aprovação \": 14px (texto de leitura abaixo de 16px)",
+        "span \"Peças de procedência e teste completo na\": 14px (texto de leitura abaixo de 16px)",
+        "span \"Resposta rápida pelo WhatsApp em Sorocab\": 14px (texto de leitura abaixo de 16px)",
+        "p \"Avaliação precisa do problema com relató\": 15px (texto de leitura abaixo de 16px)",
+        "p \"Revisão periódica para evitar paradas in\": 15px (texto de leitura abaixo de 16px)",
+        "p \"Execução rápida com peças de procedência\": 15px (texto de leitura abaixo de 16px)",
+        "p \"Montagem dentro das normas técnicas, com\": 15px (texto de leitura abaixo de 16px)",
+        "p \"Agilidade para resolver urgências do dia\": 15px (texto de leitura abaixo de 16px)",
+        "p \"Transparência no prazo, no valor combina\": 15px (texto de leitura abaixo de 16px)",
+        "p \"Mande uma mensagem ou foto do problema p\": 15px (texto de leitura abaixo de 16px)",
+        "p \"Passamos o valor e o prazo antes de inic\": 15px (texto de leitura abaixo de 16px)",
+        "p \"Tudo conferido junto com você para garan\": 15px (texto de leitura abaixo de 16px)"
+      ]
+    },
+    {
+      "id": "lcp",
+      "max": 5,
+      "pontos": 5,
+      "detalhe": "LCP 0.96 s no perfil lento (360px, CPU 4×, 4G ruim) · elemento: p.lead",
+      "falhas": []
+    },
+    {
+      "id": "cls",
+      "max": 2,
+      "pontos": 2,
+      "detalhe": "CLS 0.000",
+      "falhas": []
+    },
+    {
+      "id": "peso",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "144 KB transferidos (orçamento 1200 KB) · JS 0 KB (orçamento 250 KB)",
+      "falhas": []
+    },
+    {
+      "id": "seo",
+      "max": 4,
+      "pontos": 3.2,
+      "detalhe": "✓ lang=\"pt-BR\" · ✓ title com 38 caracteres · ✓ description com 71 caracteres · ✓ 1 h1 · ✗ og:image faltando, viewport ok",
+      "falhas": []
+    },
+    {
+      "id": "movimento",
+      "max": 2,
+      "pontos": 2,
+      "detalhe": "nada infinito com prefers-reduced-motion",
+      "falhas": []
+    },
+    {
+      "id": "atmosfera",
+      "max": 6,
+      "pontos": 1.3,
+      "detalhe": "1/6 capítulos com camada visual (gradiente, luz, textura, foto) · chapados: #servicos; #como; #avaliacoes; #duvidas",
+      "falhas": [
+        "#servicos: fundo chapado. Dê luz (radial), textura (grão), gradiente longo ou foto com véu",
+        "#como: fundo chapado. Dê luz (radial), textura (grão), gradiente longo ou foto com véu",
+        "#avaliacoes: fundo chapado. Dê luz (radial), textura (grão), gradiente longo ou foto com véu",
+        "#duvidas: fundo chapado. Dê luz (radial), textura (grão), gradiente longo ou foto com véu",
+        "footer.g-foot \"Auto Mecânica Precision · Sorocaba, SP ·\": fundo chapado. Dê luz (radial), textura (grão), gradiente longo ou foto com véu"
+      ]
+    },
+    {
+      "id": "visual",
+      "max": 5,
+      "pontos": 0,
+      "detalhe": "0 fotos/vídeos + 0 efeitos (canvas, 3D, SVG) · NADA visual na primeira tela · mínimo: 3 peças visuais, 1 na dobra",
+      "falhas": [
+        "faltam peças visuais: baixe fotos (node scripts/pexels.mjs) ou desenhe com efeitos/ (pontos, maquete, holofote)"
+      ]
+    },
+    {
+      "id": "tipografia",
+      "max": 3,
+      "pontos": 3,
+      "detalhe": "h1 em \"Bricolage\" (carregada) · 74px a 1440 (mín. 56) · letter-spacing -0.035em (≤ −0,01) · entrelinha 0.96 (≤ 1,12)",
+      "falhas": []
+    },
+    {
+      "id": "profundidade",
+      "max": 5,
+      "pontos": 0,
+      "detalhe": "0 elementos com sombra em camadas (mín. 3) · CTA CHAPADO: dê brilho interno, borda inferior e sombra",
+      "falhas": []
+    },
+    {
+      "id": "eixo",
+      "max": 4,
+      "pontos": 4,
+      "detalhe": "0/0 cards e botões centralizados (ou à direita com texto à esquerda) · 0 cards · conteúdo dos cards centralizado",
+      "falhas": []
+    },
+    {
+      "id": "enxuto",
+      "max": 3,
+      "pontos": 2.7,
+      "detalhe": "4/5 capítulos dentro do orçamento (hero ≤ 35, seção ≤ 90 palavras) · jargão: nenhum",
+      "falhas": [
+        "#servicos: 95 palavras (limite 35)"
+      ]
+    }
+  ],
+  "rubrica": null,
+  "avisos": [
+    "sem dados estruturados JSON-LD (LocalBusiness, Product, FAQPage)",
+    "sem link canonical",
+    "CTA detectado pelo texto: marque o principal com data-cta=\"principal\" para a medida ser exata"
+  ],
+  "medidas": {
+    "360": {
+      "tipografia": {
+        "fonte": "Bricolage",
+        "propria": true,
+        "px": 38,
+        "aperto": -0.035,
+        "entrelinha": 0.96
+      },
+      "atmosfera": {
+        "total": 6,
+        "ricos": 1,
+        "chapados": [
+          "#servicos",
+          "#como",
+          "#avaliacoes",
+          "#duvidas",
+          "footer.g-foot \"Auto Mecânica Precision · Sorocaba, SP ·\""
+        ]
+      },
+      "midias": [],
+      "profundidade": {
+        "elementos": 0,
+        "ctaRelevo": false
+      },
+      "eixo": {
+        "total": 1,
+        "centrados": 1,
+        "fora": [],
+        "cardsTextoEsquerda": [
+          "div.hero-box \"Oficina mecânica · Sorocaba, SP Auto Mec\""
+        ],
+        "cards": 1
+      },
+      "texto": [
+        {
+          "el": "#servicos",
+          "palavras": 95,
+          "limite": 35,
+          "passou": false
+        },
+        {
+          "el": "#como",
+          "palavras": 56,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "#avaliacoes",
+          "palavras": 52,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "#duvidas",
+          "palavras": 43,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "#contato",
+          "palavras": 52,
+          "limite": 90,
+          "passou": true
+        }
+      ],
+      "jargao": [],
+      "cabecalho": {
+        "altura": 1104,
+        "fixo": false,
+        "temCta": true,
+        "menuEscondido": false
+      },
+      "rolagemLateral": false,
+      "larguraDoc": 360,
+      "alturaDoc": 6616,
+      "contraste": {
+        "ok": 64,
+        "total": 79,
+        "abaixoDe3": 0,
+        "falhas": [
+          {
+            "el": "p.hero-kicker \"Oficina mecânica · Sorocaba, SP\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"C\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"Pedir orçamento no WhatsApp\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "strong \"Orçamento prévio\"",
+            "razao": 3.77,
+            "minimo": 4.5
+          },
+          {
+            "el": "strong \"Garantia real\"",
+            "razao": 3.77,
+            "minimo": 4.5
+          },
+          {
+            "el": "strong \"Atendimento ágil\"",
+            "razao": 3.77,
+            "minimo": 4.5
+          },
+          {
+            "el": "b \"1\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "b \"2\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "b \"3\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span.g-stars \"★★★★★\"",
+            "razao": 3.33,
+            "minimo": 4.5
+          },
+          {
+            "el": "blockquote \"“Explicaram exatamente o defeito, passar\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "i \"C\"",
+            "razao": 3.24,
+            "minimo": 4.5
+          },
+          {
+            "el": "figcaption \"C Carlos E.\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"Pedir orçamento\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"Chamar no WhatsApp\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          }
+        ],
+        "sobreImagem": []
+      },
+      "fonte": {
+        "corpoOk": 8,
+        "corpoTotal": 21,
+        "falhas": [
+          {
+            "el": "span \"Nenhum reparo é feito sem sua aprovação \"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "span \"Peças de procedência e teste completo na\"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "span \"Resposta rápida pelo WhatsApp em Sorocab\"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Avaliação precisa do problema com relató\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Revisão periódica para evitar paradas in\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Execução rápida com peças de procedência\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Montagem dentro das normas técnicas, com\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Agilidade para resolver urgências do dia\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Transparência no prazo, no valor combina\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Mande uma mensagem ou foto do problema p\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Passamos o valor e o prazo antes de inic\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Tudo conferido junto com você para garan\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Auto Mecânica Precision · Sorocaba, SP ·\"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          }
+        ]
+      },
+      "alvos": {
+        "ok": 12,
+        "total": 14,
+        "falhas": [
+          {
+            "el": "a.g-brand \"Auto Mecânica Precision\"",
+            "tamanho": "181×26"
+          },
+          {
+            "el": "a \"(15) 99144-8020\"",
+            "tamanho": "122×20"
+          }
+        ]
+      },
+      "cta": {
+        "el": "a.btn \"Pedir orçamento no WhatsApp\"",
+        "origem": "detectado pelo texto (marque com data-cta=\"principal\")",
+        "topo": 545,
+        "base": 595,
+        "altura": 50,
+        "naDobra": true
+      },
+      "todosCta": [],
+      "ctaFixo": false,
+      "seo": {
+        "lang": "pt-BR",
+        "titulo": "Auto Mecânica Precision | Sorocaba, SP",
+        "descricao": "Oficina mecânica em Sorocaba, SP. Nota 4,9 em 274 avaliações no Google.",
+        "h1": [
+          "Auto Mecânica Precision"
+        ],
+        "ogImage": "",
+        "viewport": "width=device-width, initial-scale=1",
+        "zoomBloqueado": false,
+        "canonical": "",
+        "jsonld": 0
+      },
+      "semAlt": [],
+      "grandesDemais": [],
+      "linhasLongas": [],
+      "lcp": 960,
+      "lcpEl": "p.lead",
+      "cls": 0.0004530843098958333,
+      "cadenciaCta": {
+        "telas": 11,
+        "comCta": 11
+      },
+      "bytes": 147490,
+      "js": 0,
+      "carga": 4021
+    },
+    "390": {
+      "tipografia": {
+        "fonte": "Bricolage",
+        "propria": true,
+        "px": 38,
+        "aperto": -0.035,
+        "entrelinha": 0.96
+      },
+      "atmosfera": {
+        "total": 6,
+        "ricos": 1,
+        "chapados": [
+          "#servicos",
+          "#como",
+          "#avaliacoes",
+          "#duvidas",
+          "footer.g-foot \"Auto Mecânica Precision · Sorocaba, SP ·\""
+        ]
+      },
+      "midias": [],
+      "profundidade": {
+        "elementos": 0,
+        "ctaRelevo": false
+      },
+      "eixo": {
+        "total": 0,
+        "centrados": 0,
+        "fora": [],
+        "cardsTextoEsquerda": [],
+        "cards": 0
+      },
+      "texto": [
+        {
+          "el": "#servicos",
+          "palavras": 95,
+          "limite": 35,
+          "passou": false
+        },
+        {
+          "el": "#como",
+          "palavras": 56,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "#avaliacoes",
+          "palavras": 52,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "#duvidas",
+          "palavras": 43,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "#contato",
+          "palavras": 52,
+          "limite": 90,
+          "passou": true
+        }
+      ],
+      "jargao": [],
+      "cabecalho": {
+        "altura": 1104,
+        "fixo": false,
+        "temCta": true,
+        "menuEscondido": false
+      },
+      "rolagemLateral": false,
+      "larguraDoc": 390,
+      "alturaDoc": 6349,
+      "contraste": {
+        "ok": 64,
+        "total": 79,
+        "abaixoDe3": 0,
+        "falhas": [
+          {
+            "el": "p.hero-kicker \"Oficina mecânica · Sorocaba, SP\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"C\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"Pedir orçamento no WhatsApp\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "strong \"Orçamento prévio\"",
+            "razao": 3.77,
+            "minimo": 4.5
+          },
+          {
+            "el": "strong \"Garantia real\"",
+            "razao": 3.77,
+            "minimo": 4.5
+          },
+          {
+            "el": "strong \"Atendimento ágil\"",
+            "razao": 3.77,
+            "minimo": 4.5
+          },
+          {
+            "el": "b \"1\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "b \"2\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "b \"3\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span.g-stars \"★★★★★\"",
+            "razao": 3.33,
+            "minimo": 4.5
+          },
+          {
+            "el": "blockquote \"“Explicaram exatamente o defeito, passar\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "i \"C\"",
+            "razao": 3.24,
+            "minimo": 4.5
+          },
+          {
+            "el": "figcaption \"C Carlos E.\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"Pedir orçamento\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"Chamar no WhatsApp\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          }
+        ],
+        "sobreImagem": []
+      },
+      "fonte": {
+        "corpoOk": 8,
+        "corpoTotal": 21,
+        "falhas": [
+          {
+            "el": "span \"Nenhum reparo é feito sem sua aprovação \"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "span \"Peças de procedência e teste completo na\"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "span \"Resposta rápida pelo WhatsApp em Sorocab\"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Avaliação precisa do problema com relató\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Revisão periódica para evitar paradas in\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Execução rápida com peças de procedência\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Montagem dentro das normas técnicas, com\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Agilidade para resolver urgências do dia\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Transparência no prazo, no valor combina\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Mande uma mensagem ou foto do problema p\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Passamos o valor e o prazo antes de inic\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Tudo conferido junto com você para garan\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Auto Mecânica Precision · Sorocaba, SP ·\"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          }
+        ]
+      },
+      "alvos": {
+        "ok": 12,
+        "total": 14,
+        "falhas": [
+          {
+            "el": "a.g-brand \"Auto Mecânica Precision\"",
+            "tamanho": "181×26"
+          },
+          {
+            "el": "a \"(15) 99144-8020\"",
+            "tamanho": "122×20"
+          }
+        ]
+      },
+      "cta": {
+        "el": "a.btn \"Pedir orçamento no WhatsApp\"",
+        "origem": "detectado pelo texto (marque com data-cta=\"principal\")",
+        "topo": 545,
+        "base": 595,
+        "altura": 50,
+        "naDobra": true
+      },
+      "todosCta": [],
+      "ctaFixo": false,
+      "seo": {
+        "lang": "pt-BR",
+        "titulo": "Auto Mecânica Precision | Sorocaba, SP",
+        "descricao": "Oficina mecânica em Sorocaba, SP. Nota 4,9 em 274 avaliações no Google.",
+        "h1": [
+          "Auto Mecânica Precision"
+        ],
+        "ogImage": "",
+        "viewport": "width=device-width, initial-scale=1",
+        "zoomBloqueado": false,
+        "canonical": "",
+        "jsonld": 0
+      },
+      "semAlt": [],
+      "grandesDemais": [],
+      "linhasLongas": [],
+      "lcp": 88,
+      "lcpEl": "p.lead",
+      "cls": 0,
+      "cadenciaCta": {
+        "telas": 8,
+        "comCta": 8
+      },
+      "bytes": 0,
+      "js": 0,
+      "carga": 1296
+    },
+    "1440": {
+      "tipografia": {
+        "fonte": "Bricolage",
+        "propria": true,
+        "px": 74,
+        "aperto": -0.035,
+        "entrelinha": 0.96
+      },
+      "atmosfera": {
+        "total": 6,
+        "ricos": 1,
+        "chapados": [
+          "#servicos",
+          "#como",
+          "#avaliacoes",
+          "#duvidas",
+          "footer.g-foot \"Auto Mecânica Precision · Sorocaba, SP ·\""
+        ]
+      },
+      "midias": [],
+      "profundidade": {
+        "elementos": 0,
+        "ctaRelevo": false
+      },
+      "eixo": {
+        "total": 0,
+        "centrados": 0,
+        "fora": [],
+        "cardsTextoEsquerda": [],
+        "cards": 0
+      },
+      "texto": [
+        {
+          "el": "#servicos",
+          "palavras": 95,
+          "limite": 35,
+          "passou": false
+        },
+        {
+          "el": "#como",
+          "palavras": 56,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "#avaliacoes",
+          "palavras": 52,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "#duvidas",
+          "palavras": 43,
+          "limite": 90,
+          "passou": true
+        },
+        {
+          "el": "#contato",
+          "palavras": 52,
+          "limite": 90,
+          "passou": true
+        }
+      ],
+      "jargao": [],
+      "cabecalho": {
+        "altura": 614,
+        "fixo": false,
+        "temCta": true,
+        "menuEscondido": false
+      },
+      "rolagemLateral": false,
+      "larguraDoc": 1440,
+      "alturaDoc": 3774,
+      "contraste": {
+        "ok": 70,
+        "total": 85,
+        "abaixoDe3": 0,
+        "falhas": [
+          {
+            "el": "span \"Pedir orçamento\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "p.hero-kicker \"Oficina mecânica · Sorocaba, SP\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"C\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"Pedir orçamento no WhatsApp\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "strong \"Orçamento prévio\"",
+            "razao": 3.77,
+            "minimo": 4.5
+          },
+          {
+            "el": "strong \"Garantia real\"",
+            "razao": 3.77,
+            "minimo": 4.5
+          },
+          {
+            "el": "strong \"Atendimento ágil\"",
+            "razao": 3.77,
+            "minimo": 4.5
+          },
+          {
+            "el": "b \"1\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "b \"2\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "b \"3\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span.g-stars \"★★★★★\"",
+            "razao": 3.33,
+            "minimo": 4.5
+          },
+          {
+            "el": "blockquote \"“Explicaram exatamente o defeito, passar\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "i \"C\"",
+            "razao": 3.24,
+            "minimo": 4.5
+          },
+          {
+            "el": "figcaption \"C Carlos E.\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          },
+          {
+            "el": "span \"Pedir orçamento\"",
+            "razao": 4.15,
+            "minimo": 4.5
+          }
+        ],
+        "sobreImagem": []
+      },
+      "fonte": {
+        "corpoOk": 9,
+        "corpoTotal": 22,
+        "falhas": [
+          {
+            "el": "span \"Nenhum reparo é feito sem sua aprovação \"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "span \"Peças de procedência e teste completo na\"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "span \"Resposta rápida pelo WhatsApp em Sorocab\"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Avaliação precisa do problema com relató\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Revisão periódica para evitar paradas in\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Execução rápida com peças de procedência\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Montagem dentro das normas técnicas, com\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Agilidade para resolver urgências do dia\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Transparência no prazo, no valor combina\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Mande uma mensagem ou foto do problema p\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Passamos o valor e o prazo antes de inic\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Tudo conferido junto com você para garan\"",
+            "px": 15,
+            "regra": "texto de leitura abaixo de 16px"
+          },
+          {
+            "el": "p \"Auto Mecânica Precision · Sorocaba, SP ·\"",
+            "px": 14,
+            "regra": "texto de leitura abaixo de 16px"
+          }
+        ]
+      },
+      "alvos": {
+        "ok": 15,
+        "total": 17,
+        "falhas": [
+          {
+            "el": "a.g-brand \"Auto Mecânica Precision\"",
+            "tamanho": "181×26"
+          },
+          {
+            "el": "a \"(15) 99144-8020\"",
+            "tamanho": "122×20"
+          }
+        ]
+      },
+      "cta": {
+        "el": "a.btn.g-nav-btn \"Pedir orçamento\"",
+        "origem": "detectado pelo texto (marque com data-cta=\"principal\")",
+        "topo": 33,
+        "base": 77,
+        "altura": 44,
+        "naDobra": true
+      },
+      "todosCta": [],
+      "ctaFixo": true,
+      "seo": {
+        "lang": "pt-BR",
+        "titulo": "Auto Mecânica Precision | Sorocaba, SP",
+        "descricao": "Oficina mecânica em Sorocaba, SP. Nota 4,9 em 274 avaliações no Google.",
+        "h1": [
+          "Auto Mecânica Precision"
+        ],
+        "ogImage": "",
+        "viewport": "width=device-width, initial-scale=1",
+        "zoomBloqueado": false,
+        "canonical": "",
+        "jsonld": 0
+      },
+      "semAlt": [],
+      "grandesDemais": [],
+      "linhasLongas": [],
+      "lcp": 96,
+      "lcpEl": "h1",
+      "cls": 0.0002644756301440329,
+      "bytes": 0,
+      "js": 0,
+      "carga": 1299
+    },
+    "reduzido": {
+      "animacoesInfinitas": []
+    }
+  }
+}

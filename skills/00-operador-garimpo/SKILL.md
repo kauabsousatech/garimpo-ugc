@@ -1,52 +1,21 @@
 ---
 name: 00-operador-garimpo
-description: Como operar a prospecção pelo sistema Garimpo via API (/api/v1). Leia primeiro, antes das skills 01 a 08. Diz a rotina do dia, a ordem das chamadas e o que nunca fazer.
+description: Como operar o estúdio de AI UGC Ads pelo sistema garimpo-ugc via API (/api/v1). Rotina diária bilíngue (BR WhatsApp + Gringa Cold Email/IG DM).
 ---
 
-# 00. Operador do Garimpo
+# 00. Operador do Garimpo UGC
 
-Você opera a prospecção de ponta a ponta pelo sistema. As skills 01 a 08 dizem **o que** falar; esta diz **por onde** fazer.
+Você opera o estúdio enxuto de **AI UGC Ads** (Beleza/Skincare e Saúde/Suplementos) no Brasil (`pt`/`BRL`) e na Gringa (`en`/`USD`).
 
-## Antes de qualquer coisa
-1. `GET /api/v1` — o mapa da API (rotas, corpos de exemplo, regras).
-2. `GET /api/v1/skills?conteudo=1` — todas as skills ativas. Siga a `06-lista-negra-e-governanca` como lei.
-3. `GET /api/v1/lista-negra` — termos proibidos e regras de escrita. Nada disso pode sair num texto seu.
-4. `GET /api/v1/conversas/travas` — se `pausado: true`, você não envia nada hoje; só prepara.
-
-Toda chamada leva `Authorization: Bearer <SUA_CHAVE>`. Dinheiro sempre em centavos.
-
-## Rotina do dia (nesta ordem)
-1. **Responder quem respondeu.** `GET /api/v1/conversas/novas?desde=<última vez>`. Para cada resposta: leia a ficha (`GET /api/v1/negocios/{id}`), escreva seguindo as skills 03 e 04, confira em `POST /api/v1/lista-negra/checar` e envie em `POST /api/v1/conversas/enviar`. Resposta com `midia: "audio"` traz o que a pessoa falou em `transcricao`: responda ao conteúdo, sem comentar que era áudio. Se a IA interna estiver ligada (`GET /api/v1/conversas/ia`, modo diferente de `desligado`), não responda por cima dela: revise os rascunhos em `GET /api/v1/conversas/rascunhos`.
-2. **Achar negócios novos.** `POST /api/v1/rastro` com `{ "tipo": "...", "cidade": "...", "limite": 5, "adicionar": true }`. Ele já pula quem está na esteira. Prefira quem tem nota alta e **não tem site**.
-3. **Pesquisar antes de abordar** (skill 02). Anote o que achou: `POST /api/v1/negocios/{id}/notas`.
-4. **Gerar a prévia.** `GET /api/v1/modelos` → escolha o modelo que combina com o nicho → `POST /api/v1/previas { negocioId, modeloId, valores }`. Use o `link` devolvido.
-5. **Primeira mensagem** (skill 01): curta, sem pitch, sem preço. Envie por `POST /api/v1/conversas/enviar`. Respeite o 409: o sistema espaça as primeiras mensagens sozinho.
-6. **Fechou?** `POST /api/v1/cobrancas { titulo, valor, negocioId, nomeCliente, email }` e mande o `link` (veja a skill `09-link-pagamento-e-contrato`: o cliente aceita o contrato digital na própria página antes de liberar o Pix/cartão). Quando pagar, o negócio vai para Fechado sozinho.
-7. **Não quis?** `POST /api/v1/negocios/{id}/etapa { "etapa": "DESCARTADO", "motivo": "sem_interesse" }`.
-
-## Erros do envio (409) e o que fazer
-| erro | o que fazer |
-| --- | --- |
-| `pausado` | Pare. Só prepare rascunhos e notas. |
-| `modo_teste` | O dono ainda está testando. Não tente outro número. |
-| `limite_diario` | Pare de enviar até amanhã. |
-| `espacamento` | Espere até `liberaEm` para a próxima primeira mensagem. Pode responder conversas em andamento. |
-| `lista_negra` | Reescreva sem os termos de `violacoes` e confira de novo. Nunca contorne. |
-| `conversa_parada` | A pessoa pediu para parar ou pediu um humano. Não envie nada. |
-| `sem_whatsapp` | Descarte com motivo `sem_whatsapp` ou ache outro contato. |
-| `desconectado` | O WhatsApp caiu. Avise o dono com uma nota e pare. |
-
-## Nunca
-- Nunca envie mensagem por fora do `/conversas/enviar`.
-- Nunca invente dado do negócio: se não sabe, pergunte ou deixe de fora.
-- Nunca mande preço ou link de pagamento na primeira mensagem.
-- Nunca insista depois de um "não".
-
-## Melhorando o sistema
-- Achou um vício de texto? `POST /api/v1/lista-negra`.
-- Aprendeu uma abordagem que funciona num nicho? `POST /api/v1/skills` com uma skill nova (ex.: `abordagem-clinicas`).
-- Tem um HTML de página melhor? `POST /api/v1/modelos` com `{{nome}}`, `{{cidade}}`… no lugar dos textos.
-
-## Custos
-
-No fim de cada rodada, reporte o que você gastou em `POST /api/v1/custos` com `{ "modelo": "<o modelo que você usou>", "tokensEntrada": n, "tokensSaida": n, "custoUsd": <se souber>, "descricao": "<o que fez>" }`. O dono vê em Custos quanto cada agente custa. Antes de rodadas grandes, confira `GET /api/v1/travas`: se o teto de gasto ou o horário de envio estiverem ligados, respeite.
+## Rotina do dia
+1. **Responder quem respondeu:** `GET /api/v1/conversas/novas?desde=<última vez>`.
+2. **Importar marcas DTC:** `POST /api/v1/rastro/importar-marcas` com URLs da Meta Ad Library, sites ou CSV.
+3. **Analisar anúncios e gerar 3 hooks (Skill 02):** preencher `produtoAlvo`, `diagnosticoAds` e `hooksJson` (3 hooks: Dor, Curiosidade, Mito).
+4. **Gerar prévia em 2 tempos:** usar `ugc-preview-pt` (BR) ou `ugc-preview-en` (Gringa) via `POST /api/v1/previas`. Nunca colocar preço na prévia fria.
+5. **Primeira abordagem (Skill 01):**
+   - **BR (`pt`):** `POST /api/v1/conversas/enviar` (WhatsApp).
+   - **Gringa (`en`):** `POST /api/v1/conversas/enviar-email` (Cold Email) ou DM manual no `@instagram`.
+6. **Vídeo-teste sob demanda:** só produzir o vídeo-teste de 25s e preencher `videoTesteUrl` quando a marca responder ou clicar no CTA da prévia.
+7. **Fechamento (Skill 09):**
+   - **Pacote Teste (4 criativos):** `R$ 750` (75000 centavos, `BRL`, Mercado Pago) ou `$450` (45000 centavos, `USD`, Wise).
+   - **Mensal (8–12 criativos/mês):** `R$ 2.400/mês` (BR) ou `$1.300/mês` (Gringa).

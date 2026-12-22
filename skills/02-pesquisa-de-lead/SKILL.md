@@ -32,3 +32,11 @@ Não redija a 1ª mensagem sem fechar estes 6 campos:
 4. **Horário de atendimento:** define a melhor janela de envio.
 5. **Decisor provável:** nome ou cargo certo (em conta grande, abertura busca o decisor).
 6. **1 gatilho verificável:** o fato público que justifica falar hoje.
+
+## 3. Checklist Científico de Hooks (5 Regras + Hábito 10→3)
+Antes de salvar os 3 hooks (`Dor`, `Curiosidade`, `Mito`) na ficha da marca, **gere 10 variações** e escolha as **3** que passam em todos os 5 filtros:
+1. **Espelho em 2ª pessoa:** fale direto da dor/momento do comprador (*"Sua pele ainda..."* / *"You still..."*), nunca genérico (*"Muitas pessoas..."*).
+2. **Curiosidade em ~50%:** dê contexto suficiente para o leitor quase adivinhar, mas **não entregue o mecanismo nem a resposta** no hook (nem fique vago demais).
+3. **1 detalhe inesperado:** quebre o padrão dos últimos 100 anúncios do feed com 1 elemento concreto de surpresa.
+4. **Números exatos reais:** prefira dados reais específicos (`14 dias`, `FPS 80`, `15%`, `3 segundos`) a números redondos — nunca invente números.
+5. **Teste de 1 fôlego (≤ 12–15 palavras):** leia em voz alta em velocidade normal; se faltar ar ou exigir segunda leitura, corte palavras e simplifique o vocabulário.

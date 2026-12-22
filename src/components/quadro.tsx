@@ -3,17 +3,29 @@
 import Link from "next/link";
 import { useOptimistic, useState, useTransition } from "react";
 
-import { moverCartao } from "@/acoes/operacao";
+import { criarPreviaRapida, moverCartao } from "@/acoes/operacao";
 import { Avatar } from "@/components/ui";
 import { ETAPAS } from "@/lib/etapas";
 
-export type Cartao = { id: string; nome: string; cidade: string | null; etapa: string; ultimo: string | null; quando: string; valor: string | null; alerta: string | null };
+export type Cartao = {
+  id: string;
+  nome: string;
+  cidade: string | null;
+  etapa: string;
+  idioma?: string;
+  temPrevia?: boolean;
+  ultimo: string | null;
+  quando: string;
+  valor: string | null;
+  alerta: string | null;
+};
 
 /** Esteira: arrasta o cartão entre colunas (no celular, troca pela lista de etapas). */
 export function Quadro({ cartoes }: { cartoes: Cartao[] }) {
   const [, iniciar] = useTransition();
   const [lista, mover] = useOptimistic(cartoes, (atual, { id, etapa }: { id: string; etapa: string }) => atual.map((c) => (c.id === id ? { ...c, etapa } : c)));
   const [sobre, setSobre] = useState<string | null>(null);
+  const [criandoId, setCriandoId] = useState<string | null>(null);
   const COR: Record<string, string> = { ENCONTRADO: "var(--tinta-3)", PREVIA_PRONTA: "var(--info)", CONTATADO: "var(--alerta)", RESPONDEU: "var(--acao)", FECHADO: "var(--ok)", DESCARTADO: "var(--erro)" };
 
   const soltar = (id: string, etapa: string) => {
@@ -62,10 +74,17 @@ export function Quadro({ cartoes }: { cartoes: Cartao[] }) {
                   >
                     <div className="flex items-start gap-2.5">
                       <Avatar nome={c.nome} tamanho={28} />
-                      <div className="min-w-0">
-                        <Link href={`/negocios/${c.id}`} className="block text-[14px] font-semibold leading-snug hover:underline">
-                          {c.nome}
-                        </Link>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <Link href={`/negocios/${c.id}`} className="truncate text-[14px] font-semibold leading-snug hover:underline">
+                            {c.nome}
+                          </Link>
+                          {c.idioma && (
+                            <span className="shrink-0 rounded bg-rebaixo px-1.5 py-0.5 text-[10px] font-semibold uppercase text-tinta-3">
+                              {c.idioma}
+                            </span>
+                          )}
+                        </div>
                         {c.cidade && <p className="text-[12px] text-tinta-3">{c.cidade}</p>}
                       </div>
                     </div>
@@ -74,6 +93,23 @@ export function Quadro({ cartoes }: { cartoes: Cartao[] }) {
                     {c.ultimo && <p className="mt-1.5 line-clamp-2 text-[12px] leading-snug text-tinta-2">{c.ultimo}</p>}
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <span className="whitespace-nowrap text-[11px] text-tinta-3">{c.quando}</span>
+                      {!c.temPrevia && c.etapa === "ENCONTRADO" && (
+                        <button
+                          type="button"
+                          disabled={criandoId === c.id}
+                          onClick={() => {
+                            setCriandoId(c.id);
+                            iniciar(async () => {
+                              mover({ id: c.id, etapa: "PREVIA_PRONTA" });
+                              await criarPreviaRapida(c.id);
+                              setCriandoId(null);
+                            });
+                          }}
+                          className="rounded border border-linha bg-fundo px-2 py-0.5 text-[11px] font-semibold text-tinta hover:bg-rebaixo disabled:opacity-50"
+                        >
+                          {criandoId === c.id ? "Criando…" : "Criar prévia"}
+                        </button>
+                      )}
                       <select
                         aria-label="Mover para"
                         value={c.etapa}

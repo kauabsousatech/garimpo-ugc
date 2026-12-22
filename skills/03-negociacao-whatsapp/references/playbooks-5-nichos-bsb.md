@@ -1,6 +1,6 @@
 # Playbooks de Vendas — 5 Nichos Prioritários (Brasília / DF)
 
-Referência sob demanda para `03-negociacao-whatsapp`. Use para adaptar diagnóstico NEPQ, espelhamento e gancho de valor ao nicho do lead em Brasília.
+Referência sob demanda para `03-negociacao-whatsapp`. Para vocabulário completo, regras, objeções C.D.D. e âncoras de ROI dos 5 nichos, consulte `10-especialista-5-nichos` e `10-especialista-5-nichos/references/dossie-profundo-5-nichos.md`. Use para adaptar diagnóstico NEPQ, espelhamento e gancho de valor ao nicho do lead em Brasília.
 
 ---
 

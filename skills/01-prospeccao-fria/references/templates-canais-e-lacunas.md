@@ -5,12 +5,13 @@ Referência sob demanda para `01-prospeccao-fria`.
 ## 1. Mapeamento de Lacuna Real por Tipo de Negócio
 | O Que Você Vende | Lacuna Observável (Fato Público) | Direção da Abertura |
 | :--- | :--- | :--- |
-| **Software / SaaS / Automação** | Atendimento lento, processo manual visível, fila, falta de agendamento/cotação | Mostrar o gargalo visível e perguntar como lidam hoje |
-| **Sites / LPs / Design** | Sem site próprio, só link genérico na bio, página lenta/quebrada no celular, anúncio caindo em home confusa | Apontar onde o cliente compara só preço ou desiste antes de chamar |
-| **Tráfego Pago / Mídia** | Sem anúncios enquanto concorrentes anunciam, ou anúncio indo para página sem oferta clara | Citar o anúncio/busca e o vazamento óbvio |
-| **Consultoria / Contabilidade / Jurídico** | Empresa recém-aberta, expansão, vaga aberta indicando crescimento/desorganização | Ligar o momento atual ao custo/risco típico da fase |
-| **Fornecimento Físico / Atacado** | Cardápio/prateleira sem item complementar, inauguração, demanda sem fornecedor fixo | Propor teste pequeno ou amostra para a demanda visível |
-| **Serviços Locais / Convênios B2B** | Condomínio ou empresa com muitos funcionários/moradores sem parceiro ativo | Falar direto com RH/síndico sobre demanda prática |
+| **Sites / LPs / Cardápio & Agendamento** | Sem site próprio, só link genérico na bio, cardápio em PDF pesado, página lenta no celular | Apontar onde o cliente compara só preço ou desiste antes de chamar |
+| **Tráfego Local / Google Maps** | Perfil sem site vinculado, sem resposta nas avaliações, anúncio indo para WhatsApp cru | Citar a busca local e o vazamento óbvio antes do contato |
+| **Gastronomia (Restaurante / Café / Bistrô)** | Cardápio em PDF/Instagram, falta de link direto de reserva/pedido fora de app | Propor mostrar cardápio e reserva sem taxa por pedido |
+| **Saúde, Estética & Beleza** | Recepção travada respondendo preço, link genérico na bio, sem filtro de protocolo/convênio | Mostrar como o paciente/cliente chega pronto para agendar |
+| **Barbearia, Salão & Serviços Técnicos** | Agenda manual no WhatsApp, técnico/oficina perdendo orçamento por demora | Mostrar como filtrar e responder rápido sem parar o atendimento |
+
+> Para dores, vocabulário e aberturas específicas de cada um dos 5 nichos prioritários, consulte `10-especialista-5-nichos`.
 
 ## 2. LinkedIn (Conexão + DM)
 - **Nota de conexão (≤ 250 chars, zero pitch/link):**

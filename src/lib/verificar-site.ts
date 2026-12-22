@@ -23,10 +23,11 @@ export type ResultadoVerificacaoSite = {
   siteEncontrado: string | null;
   confianca: "alta" | "media" | "baixa" | null;
   motivos: string[];
-  origem: "agregador" | "duckduckgo" | "instagram_bio" | null;
+  origem: "agregador" | "busca_web" | "instagram_bio" | null;
   instagramEncontrado: string | null;
   linkBioEncontrado: string | null;
   candidatosAvaliados: number;
+  buscaBloqueada?: boolean;
 };
 
 const USER_AGENT =
@@ -152,54 +153,55 @@ async function lerTextoLimitado(res: Response, maxBytes = 250_000): Promise<stri
   return new TextDecoder("utf-8", { fatal: false }).decode(merged);
 }
 
-function decodificarUrlDuckDuckGo(href: string): string | null {
+function decodificarUrlBing(href: string): string | null {
   try {
-    const absoluto = href.startsWith("//") ? `https:${href}` : href.startsWith("/") ? `https://duckduckgo.com${href}` : href;
-    const u = new URL(absoluto);
-    const uddg = u.searchParams.get("uddg");
-    if (uddg) return decodeURIComponent(uddg);
-    if (u.hostname.includes("duckduckgo.com")) return null;
+    const limpo = href.replace(/&amp;/g, "&");
+    const u = new URL(limpo.startsWith("http") ? limpo : `https://www.bing.com${limpo}`);
+    if (u.hostname.includes("bing.com") && u.pathname.startsWith("/ck/a")) {
+      const encoded = u.searchParams.get("u");
+      if (encoded && encoded.startsWith("a1")) {
+        const b64 = encoded.slice(2).replace(/-/g, "+").replace(/_/g, "/");
+        const decoded = Buffer.from(b64, "base64").toString("utf-8");
+        if (/^https?:\/\//i.test(decoded)) return decoded;
+      }
+      return null;
+    }
+    if (u.hostname.includes("bing.com") || u.hostname.includes("microsoft.com")) return null;
     return u.href;
   } catch {
     return null;
   }
 }
 
-/** Busca gratuita via DuckDuckGo HTML (sem chave de API). */
-export async function buscarDuckDuckGo(query: string, limite = 8): Promise<ResultadoBusca[]> {
-  const body = new URLSearchParams({ q: query, kl: "br-pt" });
-  const res = await fetchSeguro(
-    "https://html.duckduckgo.com/html/",
-    {
-      method: "POST",
-      body: body.toString(),
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        Referer: "https://html.duckduckgo.com/",
-      },
-    },
-    9000,
-  );
-  if (!res || !res.ok) return [];
-  const html = await lerTextoLimitado(res, 350_000);
+/** Busca gratuita via Bing Web Search (HTTP 200 sem chave de API). */
+export async function buscarWeb(query: string, limite = 8): Promise<{ resultados: ResultadoBusca[]; bloqueada: boolean }> {
+  const url = `https://www.bing.com/search?q=${encodeURIComponent(query)}&setlang=pt-BR&cc=BR&count=${limite}`;
+  const res = await fetchSeguro(url, undefined, 9000);
+  if (!res || res.status !== 200) return { resultados: [], bloqueada: true };
+  const html = await lerTextoLimitado(res, 400_000);
+
+  if (!html.includes("b_algo")) {
+    const semResultados = /Não há resultados|There are no results/i.test(html);
+    return { resultados: [], bloqueada: !semResultados };
+  }
 
   const resultados: ResultadoBusca[] = [];
-  const blocos = html.split(/class="result__body"/i).slice(1);
+  const blocos = html.split(/<li class="b_algo"/i).slice(1);
 
   for (const bloco of blocos) {
-    const linkMatch = bloco.match(/class="result__a"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
+    const linkMatch = bloco.match(/<h2[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i);
     if (!linkMatch) continue;
-    const url = decodificarUrlDuckDuckGo(linkMatch[1].replace(/&amp;/g, "&"));
-    if (!url) continue;
+    const destino = decodificarUrlBing(linkMatch[1]);
+    if (!destino) continue;
     const titulo = limparHtmlParaTexto(linkMatch[2]).trim();
-    const snippetMatch = bloco.match(/class="result__snippet"[^>]*>([\s\S]*?)<\/a>|class="result__snippet"[^>]*>([\s\S]*?)<\/div>/i);
-    const snippet = snippetMatch ? limparHtmlParaTexto(snippetMatch[1] ?? snippetMatch[2] ?? "").trim() : "";
+    const snippetMatch = bloco.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+    const snippet = snippetMatch ? limparHtmlParaTexto(snippetMatch[1]).trim() : "";
 
-    resultados.push({ titulo, url, snippet });
+    resultados.push({ titulo, url: destino, snippet });
     if (resultados.length >= limite) break;
   }
 
-  return resultados;
+  return { resultados, bloqueada: false };
 }
 
 /** Extrai links de domínio próprio de páginas agregadoras (Linktree, Beacons, Bio.link etc.). */
@@ -353,9 +355,10 @@ export async function verificarPresencaWeb(negocio: DadosNegocioVerificacao): Pr
   const candidatos = new Set<string>();
   const agregadoresParaChecar = new Set<string>();
 
-  // Passo 2: Busca geral no DuckDuckGo
-  const resultadosGerais = await buscarDuckDuckGo(`"${negocio.nome}" ${cidade}`, 8);
-  for (const r of resultadosGerais) {
+  // Passo 2: Busca geral na web (Bing gratuito) sem aspas rígidas para evitar 0 resultados
+  const buscaGeral = await buscarWeb(`${negocio.nome} ${cidade}`, 8);
+  let buscaBloqueada = buscaGeral.bloqueada;
+  for (const r of buscaGeral.resultados) {
     const c = classificarSite(r.url);
     if (c.tipo === "social" && c.rotulo === "só Instagram" && !instagramEncontrado) {
       instagramEncontrado = r.url;
@@ -366,10 +369,11 @@ export async function verificarPresencaWeb(negocio: DadosNegocioVerificacao): Pr
     }
   }
 
-  // Passo 3: Busca específica do Instagram no DuckDuckGo (para pegar perfil e links no snippet da bio)
-  await esperar(1100);
-  const resultadosIg = await buscarDuckDuckGo(`site:instagram.com "${negocio.nome}" ${cidade}`, 5);
-  for (const r of resultadosIg) {
+  // Passo 3: Busca específica do Instagram (para pegar perfil e links no snippet da bio)
+  await esperar(600);
+  const buscaIg = await buscarWeb(`site:instagram.com ${negocio.nome} ${cidade}`, 5);
+  if (buscaIg.bloqueada && buscaGeral.resultados.length === 0) buscaBloqueada = true;
+  for (const r of buscaIg.resultados) {
     if (!instagramEncontrado && /instagram\.com\/[^/]+\/?$/i.test(r.url) && !/\/(p|reel|explore|stories)\//i.test(r.url)) {
       instagramEncontrado = r.url;
     }
@@ -393,8 +397,8 @@ export async function verificarPresencaWeb(negocio: DadosNegocioVerificacao): Pr
     for (const l of links) candidatos.add(l);
   }
 
-  // Passo 5: Valida os melhores candidatos (até 3) checando telefone/nome/cidade
-  for (const cand of [...candidatos].slice(0, 3)) {
+  // Passo 5: Valida os melhores candidatos (até 4) checando telefone/nome/cidade
+  for (const cand of [...candidatos].slice(0, 4)) {
     candidatosAvaliados++;
     const v = await validarDominioProprio(cand, { ...negocio, instagram: instagramEncontrado });
     if (v.valido) {
@@ -404,10 +408,11 @@ export async function verificarPresencaWeb(negocio: DadosNegocioVerificacao): Pr
         siteEncontrado: v.urlFinal,
         confianca: v.confianca,
         motivos: v.motivos,
-        origem: veioDaBio ? "instagram_bio" : "duckduckgo",
+        origem: veioDaBio ? "instagram_bio" : "busca_web",
         instagramEncontrado,
         linkBioEncontrado,
         candidatosAvaliados,
+        buscaBloqueada: false,
       };
     }
   }
@@ -416,10 +421,15 @@ export async function verificarPresencaWeb(negocio: DadosNegocioVerificacao): Pr
     jaTinhaSiteProprio: false,
     siteEncontrado: null,
     confianca: null,
-    motivos: ["Nenhum domínio próprio validado encontrado via DuckDuckGo/Instagram"],
+    motivos: [
+      buscaBloqueada
+        ? "Busca web bloqueada ou sem resposta — confira no Maps"
+        : "Nenhum domínio próprio validado encontrado na busca web/Instagram",
+    ],
     origem: null,
     instagramEncontrado,
     linkBioEncontrado,
     candidatosAvaliados,
+    buscaBloqueada,
   };
 }

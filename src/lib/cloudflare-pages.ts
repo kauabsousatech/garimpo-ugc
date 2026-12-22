@@ -31,11 +31,17 @@ export async function configPages(): Promise<Cfg | null> {
   return { accountId: String(v.accountId).trim(), apiToken: String(v.apiToken).trim(), projeto, automatico: v.automatico === true };
 }
 
-async function chamar<T>(cfg: Cfg | { apiToken: string }, caminho: string, init: RequestInit = {}, token?: string): Promise<{ status: number; corpo: Resposta<T> }> {
+async function chamar<T>(
+  cfg: Cfg | { apiToken: string },
+  caminho: string,
+  init: RequestInit = {},
+  token?: string,
+  timeoutMs = 60_000,
+): Promise<{ status: number; corpo: Resposta<T> }> {
   const r = await fetch(`${API}${caminho}`, {
     ...init,
     headers: { authorization: `Bearer ${token ?? cfg.apiToken}`, ...(init.body && typeof init.body === "string" ? { "content-type": "application/json" } : {}), ...(init.headers ?? {}) },
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(timeoutMs),
     cache: "no-store",
   });
   const corpo = (await r.json().catch(() => ({ success: false, errors: [{ code: r.status, message: `HTTP ${r.status}` }] }))) as Resposta<T>;
@@ -76,13 +82,47 @@ async function publicar(cfg: Cfg, branch: string, arquivos: Arquivo[], mensagem:
   if (!faltam.corpo.success) throw new CloudflareErro(erroDe(faltam.corpo, faltam.status));
   const subir = itens.filter((i) => faltam.corpo.result.includes(i.hash));
   if (subir.length) {
-    const up = await chamar<unknown>(
-      cfg,
-      "/pages/assets/upload",
-      { method: "POST", body: JSON.stringify(subir.map((i) => ({ key: i.hash, value: i.b64, metadata: { contentType: i.a.tipo }, base64: true }))) },
-      jwt,
-    );
-    if (!up.corpo.success) throw new CloudflareErro(erroDe(up.corpo, up.status));
+    // Fatiar o upload em lotes de até ~12 MB (base64) para não derrubar a conexão com vários vídeos juntos.
+    const LIMITE_LOTE_B64 = 12 * 1024 * 1024;
+    const lotes: (typeof subir)[] = [];
+    let loteAtual: typeof subir = [];
+    let tamanhoAtual = 0;
+    for (const item of subir) {
+      if (loteAtual.length > 0 && tamanhoAtual + item.b64.length > LIMITE_LOTE_B64) {
+        lotes.push(loteAtual);
+        loteAtual = [];
+        tamanhoAtual = 0;
+      }
+      loteAtual.push(item);
+      tamanhoAtual += item.b64.length;
+    }
+    if (loteAtual.length > 0) lotes.push(loteAtual);
+
+    for (const lote of lotes) {
+      const payload = JSON.stringify(lote.map((i) => ({ key: i.hash, value: i.b64, metadata: { contentType: i.a.tipo }, base64: true })));
+      let ultimoErro = "";
+      let ok = false;
+      for (let tentativa = 1; tentativa <= 3; tentativa++) {
+        try {
+          const up = await chamar<unknown>(cfg, "/pages/assets/upload", { method: "POST", body: payload }, jwt, 120_000);
+          if (up.corpo.success) {
+            ok = true;
+            break;
+          }
+          ultimoErro = erroDe(up.corpo, up.status);
+          const repetivel = up.status >= 500 || up.status === 429;
+          if (!repetivel || tentativa === 3) break;
+        } catch (e) {
+          ultimoErro = e instanceof Error ? e.message : String(e);
+          if (tentativa === 3) break;
+        }
+        await new Promise((r) => setTimeout(r, 1000 * tentativa));
+      }
+      if (!ok) {
+        const nomes = lote.map((i) => i.a.caminho).join(", ");
+        throw new CloudflareErro(`Falha ao enviar (${nomes}): ${ultimoErro || "erro desconhecido"}`);
+      }
+    }
   }
   await chamar(cfg, "/pages/assets/upsert-hashes", { method: "POST", body: JSON.stringify({ hashes }) }, jwt).catch(() => null);
 
@@ -134,12 +174,14 @@ const MIME: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
   ".woff": "font/woff",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
 };
 
-/** Coleta imagens e fontes locais (/modelos/...) usadas no HTML para subir junto com o index.html. */
+/** Coleta imagens, fontes e vídeos locais (/modelos/... ou /portfolio/...) usados no HTML para subir junto com o index.html. */
 function ativosLocais(html: string): Arquivo[] {
   const pastaPublic = path.resolve(process.cwd(), "public");
-  const caminhos = [...new Set(html.match(/\/modelos\/[a-zA-Z0-9._/-]+/g) ?? [])];
+  const caminhos = [...new Set(html.match(/\/(?:modelos|portfolio)\/[a-zA-Z0-9._/-]+/g) ?? [])];
   const saida: Arquivo[] = [];
   for (const rel of caminhos) {
     const semBarra = rel.replace(/^\/+/, "");

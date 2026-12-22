@@ -3,7 +3,7 @@
  * lead quente (a chance no mapa) e o que a IA fala na conversa.
  */
 
-export type TipoOferta = "site" | "marketing" | "social" | "sistema" | "produto" | "servico" | "outro";
+export type TipoOferta = "ugc" | "site" | "marketing" | "social" | "sistema" | "produto" | "servico" | "outro";
 
 export type Oferta = {
   tipo: TipoOferta;
@@ -13,9 +13,14 @@ export type Oferta = {
   publico: string;
 };
 
-export const OFERTA_PADRAO: Oferta = { tipo: "site", descricao: "", publico: "" };
+export const OFERTA_PADRAO: Oferta = {
+  tipo: "ugc",
+  descricao: "Pacotes de testes criativos AI UGC Ads (3 hooks por ângulo) para escalar anúncios",
+  publico: "Marcas DTC de Beleza/Skincare e Saúde/Suplementos (BR e Gringa)",
+};
 
 export const TIPOS_OFERTA: { id: TipoOferta; nome: string; exemplo: string; quente: string }[] = [
+  { id: "ugc", nome: "AI UGC Ads (criativos em vídeo)", exemplo: "Pacote de 4 testes criativos com 3 hooks por ângulo em 48-72h", quente: "anúncios ativos na Meta Ad Library com criativos fracos" },
   { id: "site", nome: "Site e landing page", exemplo: "Site de 1 página com WhatsApp, entregue em 3 dias", quente: "não ter site (ou só Instagram) pesa mais" },
   { id: "marketing", nome: "Marketing digital e tráfego", exemplo: "Gestão de anúncios no Google e Instagram", quente: "bem avaliado e com muitas avaliações pesa mais" },
   { id: "social", nome: "Social media e conteúdo", exemplo: "Posts e vídeos curtos todo mês", quente: "ativo nas redes (ou só Instagram) e bem avaliado pesa mais" },

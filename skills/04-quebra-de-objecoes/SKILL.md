@@ -9,6 +9,7 @@ Toda objeção real é uma dúvida ou medo de risco mal formulado. **Valide prim
 
 ## Referência sob demanda
 - Ler `references/matriz-14-objecoes.md` para respostas prontas das 14 objeções comuns (usar argumento completo só na 2ª mensagem se o lead pedir ou continuar travado).
+- Ler `10-especialista-5-nichos` para objeções específicas e respostas C.D.D. de cada um dos 5 nichos prioritários.
 
 ## Ordens Diretas
 1. **Classifique antes de responder:** **Dúvida Real**, **Falta de Confiança/Timing** ou **Não Definitivo**.

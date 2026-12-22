@@ -59,11 +59,13 @@ async function aplicar(c: Cliente, id: string, de: string, para: Etapa, autor: A
 
 /** Avança sozinho (prévia, contato, resposta); nunca volta. Descartado só volta quando responde. */
 export async function avancarEtapa(id: string, para: Etapa, autor: Autor, c: Cliente = db): Promise<boolean> {
-  const n = await c.negocio.findUnique({ where: { id }, select: { etapa: true } });
+  const n = await c.negocio.findUnique({ where: { id }, select: { etapa: true, contatadoEm: true } });
   if (!n) return false;
   const voltou = n.etapa === "DESCARTADO" && para === "RESPONDEU";
   if (!voltou && (para === "DESCARTADO" || ordemEtapa(para) <= ordemEtapa(n.etapa))) return false;
-  await aplicar(c, id, n.etapa, para, autor);
+  const extra: Prisma.NegocioUpdateInput = {};
+  if (ordemEtapa(para) >= ordemEtapa("CONTATADO") && !n.contatadoEm) extra.contatadoEm = new Date();
+  await aplicar(c, id, n.etapa, para, autor, extra);
   return true;
 }
 

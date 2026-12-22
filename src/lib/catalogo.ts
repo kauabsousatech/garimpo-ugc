@@ -88,6 +88,18 @@ export const GRUPOS: Grupo[] = [
           { id: "cidade", rotulo: "Cidade", exemplo: "São Paulo" },
         ],
       },
+      {
+        id: "wise",
+        nome: "Wise (USD / Internacional)",
+        resumo: "Receba em dólar (USD) de marcas da Gringa via link Wise ou transferência ACH/SWIFT.",
+        ondePegar: { texto: "Wise → Receber → Link de pagamento", link: "https://wise.com" },
+        campos: [
+          { id: "linkPagamento", rotulo: "Link Wise (wise.com/pay/...)", tipo: "url", exemplo: "https://wise.com/pay/me/seunome" },
+          { id: "titular", rotulo: "Nome do titular", exemplo: "Kaua Sousa" },
+          { id: "emailWise", rotulo: "E-mail Wise", tipo: "email", opcional: true },
+          { id: "detalhesContaUsd", rotulo: "Dados bancários USD (Routing / Account)", opcional: true, dica: "Opcional: exibido para transferência ACH/Wire." },
+        ],
+      },
     ],
   },
   {

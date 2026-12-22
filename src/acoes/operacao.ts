@@ -10,7 +10,8 @@ import { salvarConversa } from "@/lib/config";
 import { EnvioBloqueado, enviarMensagem } from "@/lib/conversa";
 import { db } from "@/lib/db";
 import { ehEtapa, ehMotivo } from "@/lib/etapas";
-import { criarNegocio, moverEtapa, registrarEvento } from "@/lib/negocios";
+import { avancarEtapa, criarNegocio, moverEtapa, registrarEvento } from "@/lib/negocios";
+import { ROTULO_PASSO, tagCadencia, type PassoCadencia } from "@/lib/cadencia";
 import { editarPrevia, gerarPrevia } from "@/lib/previas";
 import { apagarBuscaDaMemoria, guardarBusca, ligarAchado } from "@/lib/achados";
 import { buscarPorNome, buscarPorTipo, FONTES_RASTRO, NOME_FONTE, type Lugar, type ProvedorRastroId, type ResultadoRastro } from "@/lib/rastro";
@@ -272,6 +273,8 @@ const esquemaNegocio = z.object({
   endereco: z.string().trim().max(300).optional(),
   site: z.string().trim().max(300).optional(),
   instagram: z.string().trim().max(120).optional(),
+  emailContato: z.string().trim().max(200).optional(),
+  idioma: z.enum(["pt", "en"]).optional(),
   observacoes: z.string().trim().max(4000).optional(),
 });
 
@@ -282,6 +285,22 @@ export async function novoNegocio(_: Resultado, f: FormData): Promise<Resultado>
   const vazio = (s?: string) => s || null;
   const n = await criarNegocio({ ...r.data, whatsapp: vazio(r.data.whatsapp), cidade: vazio(r.data.cidade), categoria: vazio(r.data.categoria), endereco: vazio(r.data.endereco), site: vazio(r.data.site), instagram: vazio(r.data.instagram), observacoes: vazio(r.data.observacoes), origem: "manual" }, autor);
   return { ok: true, ir: `/negocios/${n.negocio.id}`, mensagem: n.novo ? undefined : "Esse negócio já existia." };
+}
+
+export async function criarPreviaRapida(negocioId: string): Promise<Resultado> {
+  const autor = await eu();
+  const n = await db.negocio.findUnique({ where: { id: negocioId }, select: { id: true, idioma: true } });
+  if (!n) return { ok: false, mensagem: "Marca não encontrada." };
+  const slug = n.idioma === "en" ? "ugc-preview-en" : "ugc-preview-pt";
+  const m =
+    (await db.modelo.findUnique({ where: { slug }, select: { id: true } })) ??
+    (await db.modelo.findFirst({ where: { ativo: true }, select: { id: true } }));
+  if (!m) return { ok: false, mensagem: "Modelo UGC não encontrado." };
+  await gerarPrevia(n.id, m.id, {}, autor);
+  revalidatePath("/esteira");
+  revalidatePath("/previas");
+  revalidatePath(`/negocios/${n.id}`);
+  return { ok: true, mensagem: "Prévia criada." };
 }
 
 export async function editarNegocio(id: string, _: Resultado, f: FormData): Promise<Resultado> {
@@ -302,11 +321,45 @@ export async function editarNegocio(id: string, _: Resultado, f: FormData): Prom
       endereco: r.data.endereco || null,
       site: r.data.site || null,
       instagram: r.data.instagram || null,
+      emailContato: r.data.emailContato || null,
+      ...(r.data.idioma ? { idioma: r.data.idioma, moeda: r.data.idioma === "en" ? "USD" : "BRL" } : {}),
       observacoes: r.data.observacoes || null,
     },
   });
   revalidatePath(`/negocios/${id}`);
   return { ok: true, mensagem: "Salvo." };
+}
+
+export async function salvarDiagnosticoUgc(id: string, _: Resultado, f: FormData): Promise<Resultado> {
+  await exigirUsuario();
+  const diagnosticoAds = texto(f, "diagnosticoAds") || null;
+  const produtoAlvo = texto(f, "produtoAlvo") || null;
+  const adLibraryUrl = texto(f, "adLibraryUrl") || null;
+  const videoTesteUrl = texto(f, "videoTesteUrl") || null;
+  const qtdRaw = texto(f, "qtdAnunciosAtivos");
+  const qtdAnunciosAtivos = qtdRaw ? Math.max(0, Number.parseInt(qtdRaw, 10) || 0) : null;
+  const hook1 = texto(f, "hook1");
+  const hook2 = texto(f, "hook2");
+  const hook3 = texto(f, "hook3");
+  const hooks = [
+    { angulo: "Dor", hook: hook1 },
+    { angulo: "Curiosidade", hook: hook2 },
+    { angulo: "Mito", hook: hook3 },
+  ].filter((h) => h.hook);
+
+  await db.negocio.update({
+    where: { id },
+    data: {
+      diagnosticoAds,
+      produtoAlvo,
+      adLibraryUrl,
+      videoTesteUrl,
+      qtdAnunciosAtivos,
+      hooksJson: hooks.length ? JSON.stringify(hooks) : null,
+    },
+  });
+  revalidatePath(`/negocios/${id}`);
+  return { ok: true, mensagem: "Diagnóstico salvo." };
 }
 
 export async function mudarEtapa(id: string, _: Resultado, f: FormData): Promise<Resultado> {
@@ -582,4 +635,43 @@ export async function cancelarCobranca(id: string) {
   await exigirUsuario();
   await db.cobranca.updateMany({ where: { id, status: { not: "PAGA" } }, data: { status: "CANCELADA" } });
   revalidatePath("/cobrancas");
+}
+
+// ------------------------------------------------------------ Cadência / Calendário
+
+export async function registrarToqueCadencia(
+  negocioId: string,
+  passo: PassoCadencia,
+  canal: "email" | "ig" | "whatsapp" = "email",
+): Promise<Resultado> {
+  try {
+    const autor = await eu();
+    const n = await db.negocio.findUnique({
+      where: { id: negocioId },
+      select: { id: true, nome: true, contatadoEm: true },
+    });
+    if (!n) return { ok: false, mensagem: "Negócio não encontrado." };
+
+    const rotulo = ROTULO_PASSO[passo] ?? passo;
+    await registrarEvento({
+      negocioId: n.id,
+      ...autor,
+      tipo: "MENSAGEM_ENVIADA",
+      texto: `${tagCadencia(passo)} ${rotulo} registrado via ${canal.toUpperCase()}`,
+    });
+
+    if (!n.contatadoEm) {
+      await db.negocio.update({ where: { id: n.id }, data: { contatadoEm: new Date() } });
+      await avancarEtapa(n.id, "CONTATADO", autor);
+    } else if (passo === "touch1") {
+      await avancarEtapa(n.id, "CONTATADO", autor);
+    }
+
+    revalidatePath(`/negocios/${n.id}`);
+    revalidatePath("/calendario");
+    revalidatePath("/esteira");
+    return { ok: true, mensagem: `${rotulo} registrado para ${n.nome}.` };
+  } catch (e) {
+    return falha(e);
+  }
 }

@@ -18,3 +18,4 @@ public/uploads/
 servicos/voz/.vozes
 _backup-skills-*/
 *.bak
+debug.log

@@ -9,7 +9,7 @@ Objetivo após a resposta: **fazer o lead enxergar o custo do problema, visualiz
 
 ## Referência sob demanda
 - Ler `references/scripts-nepq-e-sinais.md` para banco de perguntas NEPQ, fórmulas da Regra do Imaginar e Tabela de Sinais ao vivo.
-- Ler `references/playbooks-5-nichos-bsb.md` para dores, pontos a melhorar, gatilhos de Brasília e perguntas NEPQ dos 5 nichos prioritários (Gastronomia, Saúde & Nutrição, Estética, Barbearia, Serviços Técnicos/Oficina).
+- Ler `references/playbooks-5-nichos-bsb.md` e `10-especialista-5-nichos` para dores, vocabulário, gatilhos de Brasília, objeções e perguntas NEPQ dos 5 nichos prioritários (Gastronomia, Saúde & Nutrição, Estética, Barbearia, Serviços Técnicos/Oficina).
 
 ## Ordens Diretas
 1. **Modo Revisão Obrigatório + Lista Negra (`06`) + respeitar `409`:** nenhuma resposta sai sem aprovação explícita.

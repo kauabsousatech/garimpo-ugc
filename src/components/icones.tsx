@@ -5,6 +5,7 @@ import {
   BookOpen,
   Bot,
   Brain,
+  Calendar,
   CircleDollarSign,
   Clock,
   Compass,
@@ -95,6 +96,7 @@ const MAPA = {
   codigo: FileCode2,
   pedagio: Ticket,
   cursor: MousePointerClick,
+  calendario: Calendar,
 } satisfies Record<string, LucideIcon>;
 
 export type NomeIcone = keyof typeof MAPA;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Globe, MapPin, Phone, Search, Star } from "lucide-react";
+import { Check, Globe, Loader2, MapPin, Phone, Search, Star } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useState, useTransition } from "react";
 import { useFormStatus } from "react-dom";
@@ -170,10 +170,52 @@ export function BuscaRastro() {
 function Cartao({ lugar, cidade }: { lugar: Lugar & { jaTem: boolean }; cidade: string }) {
   const [rodando, iniciar] = useTransition();
   const [feito, setFeito] = useState<{ id: string } | null>(null);
+  const [siteAtual, setSiteAtual] = useState<string | null>(lugar.site);
+  const [verificando, setVerificando] = useState(false);
+  const [verificacao, setVerificacao] = useState<{ tipo: "ok" | "neutro" | "erro"; texto: string } | null>(null);
   const celular = !!lugar.telefone && /9\d{4}[-\s]?\d{4}/.test(lugar.telefone);
-  const site = classificarSite(lugar.site);
+  const site = classificarSite(siteAtual);
   const quente = site.tipo !== "proprio" && (lugar.nota ?? 0) >= 4.5 && celular;
   const mapsUrl = lugar.linkMaps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lugar.nome} ${lugar.endereco ?? cidade}`)}`;
+
+  async function verificarSite() {
+    if (verificando) return;
+    setVerificando(true);
+    setVerificacao(null);
+    try {
+      const res = await fetch("/api/v1/rastro/verificar-site", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome: lugar.nome,
+          telefone: lugar.telefone,
+          cidade,
+          endereco: lugar.endereco,
+          site: siteAtual,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      const r = data?.resultado;
+      if (!res.ok || !data?.ok || !r) {
+        setVerificacao({ tipo: "erro", texto: data?.erro || "Erro ao verificar site." });
+        return;
+      }
+      if (r.siteEncontrado) {
+        setSiteAtual(r.siteEncontrado);
+        setVerificacao({ tipo: "ok", texto: `Site próprio (${r.confianca}): ${r.siteEncontrado}` });
+      } else if (r.buscaBloqueada) {
+        setVerificacao({ tipo: "erro", texto: "Busca bloqueada/sem resposta — confira no Maps." });
+      } else if (r.instagramEncontrado) {
+        setVerificacao({ tipo: "neutro", texto: `Sem domínio próprio · IG: ${r.instagramEncontrado}` });
+      } else {
+        setVerificacao({ tipo: "neutro", texto: `Sem domínio próprio encontrado (${r.candidatosAvaliados} candidatos checados).` });
+      }
+    } catch {
+      setVerificacao({ tipo: "erro", texto: "Falha de conexão ao verificar." });
+    } finally {
+      setVerificando(false);
+    }
+  }
   return (
     <li className={`caixa caixa-viva flex flex-col p-5 ${quente ? "border-acao/50" : ""}`}>
       <div className="flex items-start justify-between gap-3">
@@ -212,10 +254,21 @@ function Cartao({ lugar, cidade }: { lugar: Lugar & { jaTem: boolean }; cidade: 
           </span>
         )}
       </div>
-      <div className="mt-auto flex gap-2 pt-5">
+      {verificacao && (
+        <p className={`mt-3 truncate text-[12px] ${verificacao.tipo === "ok" ? "text-alerta font-medium" : verificacao.tipo === "erro" ? "text-erro" : "text-tinta-3"}`} title={verificacao.texto}>
+          {verificacao.texto}
+        </p>
+      )}
+      <div className="mt-auto flex flex-wrap gap-2 pt-5">
         <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-linha shrink-0" title="Abrir no Google Maps">
           <MapPin className="h-4 w-4" /> Maps
         </a>
+        {site.tipo !== "proprio" && (
+          <button type="button" onClick={verificarSite} disabled={verificando} className="btn btn-linha shrink-0" title="Verificar domínio próprio via DuckDuckGo">
+            {verificando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Globe className="h-4 w-4" />}
+            {verificando ? "Verificando…" : "Verificar site"}
+          </button>
+        )}
         {feito ? (
           <Link href={`/negocios/${feito.id}`} className="btn btn-linha flex-1">
             <Check className="h-4 w-4 text-ok" /> Na esteira · abrir
@@ -231,7 +284,7 @@ function Cartao({ lugar, cidade }: { lugar: Lugar & { jaTem: boolean }; cidade: 
             disabled={rodando}
             onClick={() =>
               iniciar(async () => {
-                const r = await adicionarLugar(lugar, cidade);
+                const r = await adicionarLugar({ ...lugar, site: siteAtual }, cidade);
                 if (r?.ok) setFeito({ id: String(r.dados?.id) });
               })
             }

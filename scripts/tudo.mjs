@@ -30,7 +30,6 @@ function subir(nome, args, cwd) {
   filhos.push(p);
 }
 
-subir("rastro", ["start"], path.join(raiz, "servicos/rastro"));
 subir("whatsapp", ["start"], path.join(raiz, "servicos/whatsapp"));
 subir("voz", ["start"], path.join(raiz, "servicos/voz"));
 subir("sistema", ["run", prod ? "start" : "dev"], raiz);

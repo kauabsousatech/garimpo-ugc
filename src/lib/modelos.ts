@@ -30,6 +30,23 @@ export const VARIAVEIS = [
   { id: "foto", rotulo: "Foto (URL)", exemplo: "https://..." },
   { id: "iniciais", rotulo: "Iniciais", exemplo: "BZ" },
   { id: "ano", rotulo: "Ano atual", exemplo: String(new Date().getFullYear()) },
+  { id: "idioma", rotulo: "Idioma (pt/en)", exemplo: "pt" },
+  { id: "moeda", rotulo: "Moeda (BRL/USD)", exemplo: "BRL" },
+  { id: "produto_alvo", rotulo: "Produto alvo", exemplo: "Sérum Vitamina C 30ml" },
+  { id: "ad_library_url", rotulo: "Link Meta Ad Library", exemplo: "https://www.facebook.com/ads/library/..." },
+  { id: "qtd_anuncios", rotulo: "Anúncios ativos", exemplo: "8" },
+  { id: "diagnostico_ads", rotulo: "Diagnóstico dos anúncios", exemplo: "Criativos atuais são fotos estáticas sem gancho nos 3s iniciais." },
+  { id: "hook_1_angulo", rotulo: "Ângulo Hook 1", exemplo: "Dor / Pain" },
+  { id: "hook_1", rotulo: "Hook 1 (3s)", exemplo: "Você ainda aplica vitamina C desse jeito?" },
+  { id: "hook_2_angulo", rotulo: "Ângulo Hook 2", exemplo: "Curiosidade / Curiosity" },
+  { id: "hook_2", rotulo: "Hook 2 (3s)", exemplo: "O detalhe de 3 segundos que mudou minha pele em 14 dias." },
+  { id: "hook_3_angulo", rotulo: "Ângulo Hook 3", exemplo: "Mito / Myth" },
+  { id: "hook_3", rotulo: "Hook 3 (3s)", exemplo: "Não precisa de 5 passos no skincare — só desse." },
+  { id: "video_portfolio_1", rotulo: "Vídeo Portfólio 1 (URL)", exemplo: "https://..." },
+  { id: "video_portfolio_2", rotulo: "Vídeo Portfólio 2 (URL)", exemplo: "https://..." },
+  { id: "video_portfolio_3", rotulo: "Vídeo Portfólio 3 (URL)", exemplo: "https://..." },
+  { id: "video_teste_url", rotulo: "Vídeo-Teste Exclusivo (URL)", exemplo: "https://..." },
+  { id: "email_contato", rotulo: "E-mail de contato", exemplo: "contato@marca.com" },
 ] as const;
 
 export type Troca = { de: string; para: string };
@@ -94,6 +111,15 @@ export type DadosNegocio = {
   site?: string | null;
   instagram?: string | null;
   foto?: string | null;
+  idioma?: string | null;
+  moeda?: string | null;
+  emailContato?: string | null;
+  adLibraryUrl?: string | null;
+  qtdAnunciosAtivos?: number | null;
+  produtoAlvo?: string | null;
+  diagnosticoAds?: string | null;
+  hooksJson?: string | null;
+  videoTesteUrl?: string | null;
 };
 
 /** Os valores padrão que um negócio dá para as variáveis. */
@@ -108,6 +134,15 @@ export function valoresDoNegocio(n: DadosNegocio): Record<string, string> {
     .join("");
   const ig = (n.instagram ?? "").trim();
   const igLink = ig ? (/^https?:\/\//i.test(ig) ? ig : `https://instagram.com/${ig.replace(/^@/, "")}`) : "";
+  let hooks: Array<{ angulo?: string; hook?: string }> = [];
+  if (n.hooksJson) {
+    try {
+      const parsed = JSON.parse(n.hooksJson);
+      if (Array.isArray(parsed)) hooks = parsed;
+    } catch {
+      /* ignora JSON inválido */
+    }
+  }
   return {
     nome: n.nome,
     cidade: n.cidade ?? "",
@@ -128,6 +163,23 @@ export function valoresDoNegocio(n: DadosNegocio): Record<string, string> {
     foto: n.foto ?? "",
     iniciais: iniciais || n.nome.slice(0, 2).toUpperCase(),
     ano: String(new Date().getFullYear()),
+    idioma: n.idioma ?? "pt",
+    moeda: n.moeda ?? "BRL",
+    produto_alvo: n.produtoAlvo ?? "",
+    ad_library_url: n.adLibraryUrl ?? "",
+    qtd_anuncios: n.qtdAnunciosAtivos ? String(n.qtdAnunciosAtivos) : "",
+    diagnostico_ads: n.diagnosticoAds ?? "",
+    hook_1_angulo: hooks[0]?.angulo ?? (n.idioma === "en" ? "Pain" : "Dor"),
+    hook_1: hooks[0]?.hook ?? "",
+    hook_2_angulo: hooks[1]?.angulo ?? (n.idioma === "en" ? "Curiosity" : "Curiosidade"),
+    hook_2: hooks[1]?.hook ?? "",
+    hook_3_angulo: hooks[2]?.angulo ?? (n.idioma === "en" ? "Myth" : "Mito"),
+    hook_3: hooks[2]?.hook ?? "",
+    video_portfolio_1: n.idioma === "en" ? "/portfolio/video1-en.mp4" : "/portfolio/video1.mp4",
+    video_portfolio_2: n.idioma === "en" ? "/portfolio/video2-en.mp4" : "/portfolio/video3-novas-regras.mp4",
+    video_portfolio_3: n.idioma === "en" ? "/portfolio/video4-serum-en.mp4" : "/portfolio/video4-serum.mp4",
+    video_teste_url: n.videoTesteUrl ?? "",
+    email_contato: n.emailContato ?? "",
   };
 }
 

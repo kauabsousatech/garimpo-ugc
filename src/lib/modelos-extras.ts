@@ -1,4 +1,4 @@
-import type { ModeloPronto } from "@/lib/modelos-prontos";
+﻿import type { ModeloPronto } from "@/lib/modelos-prontos";
 import { MODELOS_COMPLETOS } from "@/lib/modelos-completos";
 import { MODELOS_EDITORIAL } from "@/lib/modelos-editorial";
 import {
@@ -21,14 +21,9 @@ const MOTION_CSS = `
 .js [data-r=foto]{opacity:1;transform:none;clip-path:inset(6% 4% 6% 4% round 12px);transition:clip-path 1s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
 .js [data-r].in{opacity:1;transform:none}
 .js [data-r=foto].in{clip-path:inset(0 0 0 0 round 0)}
-@supports (animation-timeline:view()){
-@keyframes mv-par{from{transform:scale(1.08) translateY(-4%)}to{transform:scale(1.08) translateY(4%)}}
-.mv-par{animation:mv-par linear both;animation-timeline:view()}
-}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto!important}
 .js [data-r]{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
-.mv-par{animation:none!important}
 *{transition:none!important}
 }`;
 
@@ -67,7 +62,7 @@ a{color:inherit}
 .btn-ghost:hover{background:var(--surface)}
 .hero{padding:44px 0 56px}
 .hero-grid{display:grid;gap:34px;align-items:center}
-.hero-kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+.hero-kicker{font-size:13px;letter-spacing:.02em;color:var(--accent);font-weight:500;margin-bottom:14px}
 .hero h1{font-size:clamp(46px,7.2vw,88px);line-height:.95;letter-spacing:-.02em}
 .hero .sub{max-width:480px;margin-top:18px;font-size:19px;color:var(--muted)}
 .hero-stack{display:flex;flex-direction:column;gap:20px;margin-top:24px}
@@ -76,7 +71,7 @@ a{color:inherit}
 .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .exp-grid{display:grid;gap:16px;padding:24px 0 48px}
 .exp{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
-.exp b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.exp b{display:block;font-size:12px;letter-spacing:.02em;color:var(--accent);font-weight:500;margin-bottom:8px}
 .exp h3{font-size:28px;line-height:1.1;margin-bottom:6px}
 .exp p{font-size:15px;color:var(--muted)}
 .sec{padding:72px 0}
@@ -116,7 +111,7 @@ ${renderNav([["#experiencia", "A casa"], ["#cardapio", "Cardápio"], ["#avaliaco
           </div>
         </div>
       </div>
-      <div class="hero-photo" data-r="foto"><img class="mv-par" src="/modelos/gastronomia/hero.jpg" alt="Mesa de {{nome}}" fetchpriority="high"></div>
+      <div class="hero-photo" data-r="foto"><img src="/modelos/gastronomia/hero.jpg" alt="Mesa de {{nome}}" fetchpriority="high"></div>
     </div>
   </div>
 </header>
@@ -209,17 +204,17 @@ ${RICH_HEAD_JS}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:84px}
-h1,h2,h3{margin:0;font-family:"Bricolage",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+h1,h2,h3{margin:0;font-family:"Bricolage",system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;background:var(--accent);color:#111110;text-decoration:none;font-size:15px;font-weight:700;border-radius:999px;transition:filter .18s ease,transform .18s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;background:var(--accent);color:#111110;text-decoration:none;font-size:15px;font-weight:600;border-radius:999px;transition:filter .18s ease,transform .18s ease}
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn-out{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn-out:hover{background:var(--surface)}
 .hero{padding:48px 0 56px}
 .hero-grid{display:grid;gap:32px;align-items:end}
-.hero-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+.hero-kicker{font-size:13px;letter-spacing:.02em;color:var(--accent);font-weight:500;margin-bottom:14px}
 .hero h1{font-size:clamp(44px,7.4vw,86px);line-height:.94}
 .hero .lead{font-size:19px;color:var(--muted);max-width:480px;margin-top:16px}
 .hero-stack{display:flex;flex-direction:column;gap:20px;margin-top:24px}
@@ -241,9 +236,9 @@ a{color:inherit}
 .port-card{margin:0}
 .port-frame{border-radius:16px;border:1px solid var(--line);overflow:hidden;aspect-ratio:3/4;background:var(--surface)}
 .port-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.port-card:hover .port-frame img{transform:scale(1.04)}
+.port-card:hover .port-frame img{opacity:.92}
 .port-card figcaption{margin-top:12px;display:flex;flex-direction:column;gap:4px}
-.port-card figcaption span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.port-card figcaption span{font-size:12px;letter-spacing:.02em;color:var(--accent);font-weight:500}
 .port-card figcaption strong{font-family:"Bricolage",system-ui,sans-serif;font-size:20px;line-height:1.15;color:var(--ink)}
 .g-band{background:#191714;border:1px solid var(--line)}
 .g-final{border:1px solid var(--line)}
@@ -278,7 +273,7 @@ ${renderNav([["#servicos", "Serviços"], ["#portfolio", "Portfólio"], ["#avalia
         <p>★★★★★ no Google<br>{{avaliacoes}} avaliações verificadas em {{cidade}}</p>
       </div>
     </div>
-    <div class="studio-photo" data-r="foto"><img class="mv-par" src="/modelos/barbearia/hero.jpg" alt="Ambiente de {{nome}}" fetchpriority="high"></div>
+    <div class="studio-photo" data-r="foto"><img src="/modelos/barbearia/hero.jpg" alt="Ambiente de {{nome}}" fetchpriority="high"></div>
   </div>
 </header>
 
@@ -369,16 +364,16 @@ ${RICH_HEAD_JS}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Inter Tight",system-ui,sans-serif;padding-bottom:84px}
-h1,h2,h3{margin:0;font-family:"Bricolage",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+h1,h2,h3{margin:0;font-family:"Bricolage",system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;transition:filter .18s ease,transform .18s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border-radius:999px;transition:filter .18s ease,transform .18s ease}
 .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .btn-dark{background:var(--ink);color:#fff}
 .hero{padding:52px 0 48px}
 .hero-box{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px 26px;display:grid;gap:28px;align-items:end}
-.hero-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+.hero-kicker{font-size:13px;letter-spacing:.02em;color:var(--accent);font-weight:500;margin-bottom:12px}
 .hero h1{font-size:clamp(38px,6.2vw,74px);line-height:.96;max-width:14ch}
 .hero .lead{margin-top:16px;font-size:19px;color:var(--muted);max-width:520px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -558,14 +553,14 @@ details p{margin-top:12px;max-width:620px;color:var(--muted);font-size:16px}
 .port-item{margin:0}
 .port-frame{border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--surface);border:1px solid var(--line)}
 .port-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.port-item:hover .port-frame img{transform:scale(1.04)}
+.port-item:hover .port-frame img{opacity:.92}
 .port-item figcaption{margin-top:12px;font-size:15px;color:var(--muted)}
 .port-item figcaption strong{display:block;font-size:16px;font-weight:600;color:var(--ink)}
 .quote{padding:60px 0;text-align:center;border-bottom:1px solid var(--line)}
 .quote blockquote{max-width:720px;margin:0 auto;font-size:clamp(26px,3.4vw,40px);line-height:1.2;font-style:italic}
 .quote figcaption{margin-top:16px;font-size:15px;color:var(--muted)}
 .contact{padding:60px 0;display:grid;gap:24px}
-.contact span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:6px}
+.contact span{display:block;font-size:12px;letter-spacing:.02em;color:var(--accent);font-weight:500;margin-bottom:6px}
 .contact strong{font-size:17px;font-weight:500;display:block}
 footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .mob-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,244,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
@@ -607,7 +602,7 @@ ${MIN_REDES_CSS}
         <a class="btn btn-soft" href="{{maps_link}}" target="_blank" rel="noopener">Como chegar</a>
       </div>
     </div>
-    <div class="hero-photo" data-r="foto"><img class="mv-par" src="/modelos/estetica/hero.jpg" alt="Ambiente de {{nome}}" fetchpriority="high"></div>
+    <div class="hero-photo" data-r="foto"><img src="/modelos/estetica/hero.jpg" alt="Ambiente de {{nome}}" fetchpriority="high"></div>
   </header>
 
   <main>
@@ -726,7 +721,7 @@ a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
-.brand{font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.02em}
+.brand{font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.02em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;font-size:15px;font-weight:600;transition:filter .18s ease}
 .btn:hover{filter:brightness(1.06)}
 .btn-soft{background:var(--surface);color:var(--ink)}
@@ -745,7 +740,7 @@ img{display:block;max-width:100%;height:auto}
 .row h3{font-size:20px;font-weight:600}
 .row p{color:var(--muted);font-size:16px}
 .info{display:grid;gap:24px;padding:56px 0}
-.info span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+.info span{display:block;font-size:12px;letter-spacing:.02em;color:var(--accent);font-weight:500;margin-bottom:6px}
 .info strong{display:block;font-size:17px;font-weight:500}
 footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .mob-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line)}
@@ -814,116 +809,6 @@ ${MOTION_JS}
       avaliacoes: "164",
     },
   },
-  {
-    slug: "garimpo-advocacia-moderna",
-    nome: "Escritório Moderno · advocacia e contabilidade (claro)",
-    resumo: "Alternativa clara em marfim e azul-marinho com numeração romana, ideal para escritórios e consultorias.",
-    html: `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{nome}} | {{cidade}}</title>
-<meta name="description" content="{{categoria}} em {{cidade}}. Nota {{nota}} em {{avaliacoes}} avaliações no Google.">
-${MOTION_HEAD}
-<style>
-@font-face{font-family:"Instrument Serif";src:url("/modelos/editorial/instrument-serif.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url("/modelos/editorial/inter-tight.woff2") format("woff2");font-weight:300 700;font-display:swap}
-:root{--bg:#f8f7f4;--surface:#ffffff;--ink:#102136;--muted:#526071;--accent:#9c7a3c;--line:rgba(16,33,54,.12)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Inter Tight",system-ui,sans-serif;padding-bottom:84px}
-h1,h2{margin:0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;text-wrap:balance}
-h3,p{margin:0}
-a{color:inherit}
-img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
-.brand{font-family:"Instrument Serif",Georgia,serif;font-size:24px;text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:600;border-radius:3px;transition:background .18s ease}
-.btn:hover{background:#1a3454}
-.hero{padding:60px 0;display:grid;gap:36px;align-items:center;border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(42px,6.2vw,76px);line-height:1}
-.hero .lead{margin-top:18px;font-size:19px;color:var(--muted);max-width:480px}
-.hero-meta{margin-top:18px;font-size:15px;color:var(--accent);font-weight:600}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-photo{aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
-.sec{padding:64px 0;border-bottom:1px solid var(--line)}
-.sec h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:32px}
-.areas{display:grid;gap:24px}
-.area{background:var(--surface);border:1px solid var(--line);padding:28px}
-.area span{font-family:"Instrument Serif",Georgia,serif;font-size:24px;color:var(--accent);display:block;margin-bottom:10px}
-.area h3{font-size:20px;font-weight:600;margin-bottom:8px}
-.area p{font-size:15px;color:var(--muted)}
-.info{display:grid;gap:24px;padding:56px 0}
-.info span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-weight:600}
-.info strong{display:block;font-size:17px;font-weight:500}
-footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.mob-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(248,247,244,.95);border-top:1px solid var(--line)}
-.mob-bar .btn{width:100%}
-@media(min-width:820px){
-  body{padding-bottom:0}
-  .mob-bar{display:none}
-  .hero{grid-template-columns:1.15fr .85fr;gap:56px}
-  .areas{grid-template-columns:1fr 1fr}
-  .info{grid-template-columns:repeat(3,1fr)}
-}
-${MIN_REDES_CSS}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <nav class="nav">
-    <a class="brand" href="#topo">{{nome}}</a>
-    <a class="btn" href="${WA_HREF}" target="_blank" rel="noopener">${WA_ICON}<span>Agendar conversa</span></a>
-  </nav>
-
-  <header class="hero" id="topo">
-    <div>
-      <h1>{{nome}}</h1>
-      <p class="lead">{{categoria}} em {{cidade}}. Orientação técnica, sigilo e condução clara de cada caso — do primeiro atendimento à solução.</p>
-      <p class="hero-meta">★ {{nota}} no Google · {{avaliacoes}} avaliações</p>
-      <div class="hero-actions">
-        <a class="btn" href="${WA_HREF}" target="_blank" rel="noopener">${WA_ICON}<span>Falar no WhatsApp</span></a>
-      </div>
-    </div>
-    <div class="hero-photo"><img src="/modelos/editorial/advocacia-1.webp" alt="Foto de {{nome}}" fetchpriority="high"></div>
-  </header>
-
-  <main>
-    <section class="sec">
-      <h2>Frentes de atuação</h2>
-      <div class="areas">
-        <article class="area"><span>I</span><h3>Consultoria preventiva</h3><p>Análise de contratos, riscos e decisões estratégicas antes que virem litígio.</p></article>
-        <article class="area"><span>II</span><h3>Atuação empresarial</h3><p>Suporte contínuo para empresas, sócios e operações do dia a dia.</p></article>
-        <article class="area"><span>III</span><h3>Planejamento patrimonial</h3><p>Organização sucessória e proteção de bens com segurança jurídica.</p></article>
-        <article class="area"><span>IV</span><h3>Atendimento presencial e online</h3><p>Reuniões agendadas no escritório em {{cidade}} ou por videoconferência.</p></article>
-      </div>
-    </section>
-
-    <section class="info">
-      <div><span>Escritório</span><strong>{{endereco}}</strong><a href="{{maps_link}}" target="_blank" rel="noopener">Ver no mapa</a></div>
-      <div><span>Horário</span><strong>Segunda a sexta, 8h30 às 18h</strong></div>
-      <div><span>Contato</span><strong><a href="{{tel_link}}">{{telefone}}</a></strong><a href="${WA_HREF}" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
-    </section>
-  </main>
-
-  <footer><span>{{nome}} · {{cidade}} · © {{ano}}</span>${renderRedesMin()}</footer>
-</div>
-<div class="mob-bar"><a class="btn" href="${WA_HREF}" target="_blank" rel="noopener">${WA_ICON}<span>Falar pelo WhatsApp</span></a></div>
-</body>
-</html>`,
-    exemplo: {
-      nome: "Vasconcelos & Mello Advocacia",
-      categoria: "Escritório de advocacia",
-      cidade: "Campinas, SP",
-      endereco: "Av. José de Souza Campos, 1100, Cambuí, Campinas - SP",
-      telefone: "(19) 99512-0940",
-      nota: "4,9",
-      nota_numero: "4.9",
-      avaliacoes: "142",
-    },
-  },
   ...MODELOS_COMPLETOS,
   ...MODELOS_EDITORIAL,
   {
@@ -950,7 +835,7 @@ h3,p{margin:0}
 a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
-.brand{font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.brand{font-weight:600;font-size:18px;letter-spacing:-.02em;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;background:var(--accent);color:#fff;text-decoration:none;border-radius:6px;font-size:15px;font-weight:600;transition:filter .18s ease,transform .18s ease}
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .btn-soft{background:var(--surface);color:var(--ink)}
@@ -966,7 +851,7 @@ a{color:inherit}
 .sec h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:32px}
 .pilares{display:grid;gap:18px}
 .pilar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:26px}
-.pilar span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+.pilar span{display:block;font-size:12px;letter-spacing:.02em;color:var(--accent);font-weight:500;margin-bottom:8px}
 .pilar h3{font-size:21px;font-weight:600;margin-bottom:6px}
 .pilar p{font-size:15px;color:var(--muted)}
 .steps{display:grid;gap:24px}
@@ -975,7 +860,7 @@ a{color:inherit}
 .step strong{display:block;font-size:19px;margin-bottom:4px}
 .step p{font-size:15px;color:var(--muted)}
 .info{display:grid;gap:24px;padding:56px 0}
-.info span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+.info span{display:block;font-size:12px;letter-spacing:.02em;color:var(--accent);font-weight:500;margin-bottom:6px}
 .info strong{display:block;font-size:17px;font-weight:500}
 footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .mob-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,252,251,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
@@ -1009,7 +894,7 @@ ${MIN_REDES_CSS}
         <a class="btn btn-soft" href="{{maps_link}}" target="_blank" rel="noopener">Ver endereço</a>
       </div>
     </div>
-    <div class="hero-photo" data-r="foto"><img class="mv-par" src="/modelos/nutricao/clinica.jpg" alt="Consultório de {{nome}}" fetchpriority="high"></div>
+    <div class="hero-photo" data-r="foto"><img src="/modelos/nutricao/clinica.jpg" alt="Consultório de {{nome}}" fetchpriority="high"></div>
   </header>
 
   <main>
@@ -1057,3 +942,484 @@ ${MOTION_JS}
     },
   },
 ];
+
+// ───────────────────────────────────────────────────────────────────────────
+// Nichos v2: 1 template novo por nicho (estética, saúde, nutrição, advocacia,
+// gastronomia, salão). Builder compartilhado, tema/layout/copy próprios.
+// ───────────────────────────────────────────────────────────────────────────
+type NichoCfg = {
+  slug: string;
+  nome: string;
+  resumo: string;
+  fontes: "editorial" | "jakarta" | "bricolage";
+  tema: string; // variáveis CSS do :root
+  extraCss?: string;
+  hero: "split" | "full" | "wide";
+  heroImg: string;
+  heroAlt: string;
+  secImg?: string;
+  secTitulo?: string;
+  secApoio?: string;
+  kicker: string;
+  h1: string;
+  sub: string;
+  cta: string;
+  ctaSec: string;
+  fatos: [string, string][]; // [valor, rótulo] (até 3)
+  servTitulo: string;
+  servApoio: string;
+  servEstilo: "cards" | "lista" | "menu";
+  servicos: [string, string, string][]; // [etiqueta, título, texto]
+  passosTitulo: string;
+  passos: [string, string][];
+  depoTitulo: string;
+  depos: { texto: string; autor: string; inicial: string }[];
+  faqTitulo: string;
+  faqApoio: string;
+  faq: [string, string][];
+  finalTitulo: string;
+  finalSub: string;
+  horario: string;
+  exemplo: Record<string, string>;
+};
+
+const NICHO_FONTES: Record<NichoCfg["fontes"], { face: string; head: string; body: string }> = {
+  editorial: {
+    face: `@font-face{font-family:"Instrument Serif";src:url("/modelos/editorial/instrument-serif.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url("/modelos/editorial/instrument-serif-italico.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("/modelos/editorial/inter-tight.woff2") format("woff2");font-weight:300 700;font-display:swap}`,
+    head: `"Instrument Serif",Georgia,serif`,
+    body: `"Inter Tight",system-ui,sans-serif`,
+  },
+  jakarta: {
+    face: `@font-face{font-family:"Jakarta";src:url("/modelos/clinica/jakarta.woff2") format("woff2");font-weight:300 800;font-display:swap}`,
+    head: `"Jakarta",system-ui,sans-serif`,
+    body: `"Jakarta",system-ui,sans-serif`,
+  },
+  bricolage: {
+    face: `@font-face{font-family:"Bricolage";src:url("/modelos/bento/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("/modelos/editorial/inter-tight.woff2") format("woff2");font-weight:300 700;font-display:swap}`,
+    head: `"Bricolage","Inter Tight",system-ui,sans-serif`,
+    body: `"Inter Tight",system-ui,sans-serif`,
+  },
+};
+
+const NICHO_CSS = `
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--fb);-webkit-font-smoothing:antialiased;padding-bottom:84px;overflow-x:hidden}
+h1,h2,h3,blockquote{margin:0;font-family:var(--fh);font-weight:var(--fw,400);text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.sec{padding:72px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:16px;font-weight:600;border-radius:var(--r-btn,999px);transition:transform .2s ease,filter .2s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent-text,var(--accent));text-underline-offset:4px}
+.kicker{font-size:13px;letter-spacing:.02em;font-weight:500;color:var(--accent-text,var(--accent));margin-bottom:14px}
+.hero{padding:34px 0 56px}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--accent-text,var(--accent))}
+.hero .sub{max-width:50ch;margin-top:18px;font-size:19px;color:var(--muted)}
+.hero-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:26px}
+.hero .g-prova{margin-top:26px}
+.hero-foto{position:relative;overflow:hidden;background:var(--surface);aspect-ratio:4/5;border-radius:var(--r-foto,28px)}
+.hero-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.hero.split .hero-grid{display:grid;gap:34px;align-items:center}
+.hero.wide .hero-top{max-width:900px}
+.hero.wide .hero-foto{aspect-ratio:16/10;margin-top:36px}
+.hero.full{position:relative;padding:0;background:var(--dark);color:var(--dark-ink);isolation:isolate}
+.hero.full .hero-bg{position:absolute;inset:0;z-index:-1}
+.hero.full .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero.full .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),var(--dark) 96%)}
+.hero.full .hero-in{padding:72px 22px 64px;min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero.full .sub{color:var(--dark-muted)}
+.hero.full .g-prova p,.hero.full .g-prova strong{color:var(--dark-ink)}
+.hero.full .g-rostos span{border-color:var(--dark)}
+.hero.full .link{color:var(--dark-ink)}
+.g-prova p{white-space:nowrap}
+.fatos{display:grid;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fato{padding:22px 4px;border-bottom:1px solid var(--line)}
+.fato:last-child{border-bottom:0}
+.fato b{display:block;font:var(--fw,400) 38px/1.05 var(--fh);color:var(--accent-text,var(--accent))}
+.fato span{font-size:15px;color:var(--muted)}
+.sec-head{max-width:640px;margin-bottom:34px}
+.sec-head h2,.sec h2{font-size:clamp(34px,4.6vw,56px);line-height:1.02;letter-spacing:-.015em}
+.sec-head p{margin-top:12px;color:var(--muted);font-size:18px}
+.cards{display:grid;gap:14px}
+.card{padding:28px;background:var(--card-bg,var(--surface));border:1px solid var(--line);border-radius:var(--r-md,22px);transition:transform .25s ease}
+.card:hover{transform:translateY(-3px)}
+.card span,.lista span,.menu span{font-size:12px;letter-spacing:.02em;font-weight:500;color:var(--accent-text,var(--accent))}
+.card h3{font-size:28px;line-height:1.1;margin:8px 0 8px}
+.card p,.lista p,.menu p{color:var(--muted);font-size:16px}
+.lista{border-top:1px solid var(--ink)}
+.lista .row{display:grid;gap:6px;padding:26px 0;border-bottom:1px solid var(--line)}
+.lista h3{font-size:30px;line-height:1.1}
+.menu{display:grid;gap:0}
+.menu .row{padding:22px 0;border-bottom:1px dashed var(--line)}
+.menu h3{font-size:30px;line-height:1.1;margin:6px 0}
+.passos{background:var(--surface)}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{padding:26px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md,22px)}
+.step b{display:block;font:var(--fw,400) 44px/1 var(--fh);color:var(--accent-text,var(--accent));margin-bottom:12px}
+.step strong{display:block;font-size:19px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.sec-foto{display:grid;gap:30px;align-items:center}
+.sec-foto figure{margin:0;overflow:hidden;border-radius:var(--r-foto,28px);aspect-ratio:4/3;background:var(--surface)}
+.sec-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.g-final-btn{background:var(--accent);color:var(--accent-ink)}
+.g-final::after{background:linear-gradient(180deg,rgba(0,0,0,.05),var(--dark) 78%)}
+.g-final-bg img{opacity:.34}
+.g-foot{padding:22px;text-align:center;color:var(--muted);font-size:14px}
+.g-dado{display:flex;gap:12px;align-items:flex-start;padding:18px;border:1px solid rgba(255,255,255,.16);border-radius:var(--r-sm,16px)}
+.g-dado b{display:block;font-size:13px;letter-spacing:.02em;opacity:.8}
+.g-dado a{text-underline-offset:3px}
+.g-redes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.g-soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);font-size:14px;text-decoration:none}
+.g-soc[href=""]{display:none}
+.g-redes:not(:has(.g-soc:not([href=""]))){display:none}
+@media(min-width:900px){
+  .hero{padding:56px 0 88px}
+  .hero.split .hero-grid{grid-template-columns:1.1fr .9fr;gap:64px}
+  .fatos{grid-template-columns:repeat(3,1fr)}
+  .fato{border-bottom:0;border-right:1px solid var(--line);padding:30px 28px}
+  .fato:last-child{border-right:0}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards.c3{grid-template-columns:repeat(3,1fr)}
+  .lista .row{grid-template-columns:200px 1fr 1.2fr;align-items:baseline;gap:28px}
+  .menu{grid-template-columns:1fr 1fr;column-gap:64px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .sec-foto{grid-template-columns:1fr 1fr;gap:64px}
+  .hero.full .hero-in{padding:120px 22px 80px}
+  .sec{padding:104px 0}
+  .g-depo-grid{align-items:start}
+}
+@media(max-width:899px){.g-prova p{white-space:normal}.kicker{font-size:10px;letter-spacing:.08em}}
+`;
+
+function montarNicho(c: NichoCfg): ModeloPronto {
+  const f = NICHO_FONTES[c.fontes];
+  const wa = (label: string, cls = "btn") => `<a class="${cls}" href="${WA_HREF}" target="_blank" rel="noopener">${WA_ICON}<span>${label}</span></a>`;
+  const heroTexto = `<p class="kicker" data-r="">${c.kicker}</p><h1 data-r="" style="--d:60ms">${c.h1}</h1><p class="sub" data-r="" style="--d:120ms">${c.sub}</p><div class="hero-acoes" data-r="" style="--d:180ms">${wa(c.cta)}<a class="link" href="{{maps_link}}" target="_blank" rel="noopener">${c.ctaSec}</a></div><div data-r="" style="--d:240ms">${renderProva(["{{iniciais}}", "★", "G"])}</div>`;
+  const heroImg = `<img src="${c.heroImg}" alt="${c.heroAlt}" fetchpriority="high" decoding="async">`;
+  let hero = "";
+  if (c.hero === "split") hero = `<section class="hero split" id="topo"><div class="wrap hero-grid"><div>${heroTexto}</div><div class="hero-foto" data-r="foto">${heroImg}</div></div></section>`;
+  else if (c.hero === "wide") hero = `<section class="hero wide" id="topo"><div class="wrap"><div class="hero-top">${heroTexto}</div><div class="hero-foto" data-r="foto">${heroImg}</div></div></section>`;
+  else hero = `<section class="hero full" id="topo"><div class="hero-bg" aria-hidden="true"><img src="${c.heroImg}" alt="" fetchpriority="high" decoding="async"></div><div class="wrap hero-in">${heroTexto}</div></section>`;
+
+  const fatos = `<section class="wrap"><div class="fatos">${c.fatos.map(([v, r], i) => `<div class="fato" data-r="" style="--d:${i * 70}ms"><b>${v}</b><span>${r}</span></div>`).join("")}</div></section>`;
+
+  let servicos = "";
+  const cab = `<div class="sec-head" data-r=""><h2>${c.servTitulo}</h2><p>${c.servApoio}</p></div>`;
+  if (c.servEstilo === "cards") servicos = `<div class="cards${c.servicos.length % 3 === 0 ? " c3" : ""}">${c.servicos.map(([e, t, d], i) => `<article class="card" data-r="" style="--d:${i * 70}ms"><span>${e}</span><h3>${t}</h3><p>${d}</p></article>`).join("")}</div>`;
+  else if (c.servEstilo === "lista") servicos = `<div class="lista">${c.servicos.map(([e, t, d], i) => `<article class="row" data-r="" style="--d:${i * 60}ms"><span>${e}</span><h3>${t}</h3><p>${d}</p></article>`).join("")}</div>`;
+  else servicos = `<div class="menu">${c.servicos.map(([e, t, d], i) => `<article class="row" data-r="" style="--d:${i * 60}ms"><span>${e}</span><h3>${t}</h3><p>${d}</p></article>`).join("")}</div>`;
+
+  const secFoto = c.secImg
+    ? `<section class="sec"><div class="wrap sec-foto"><figure data-r="foto"><img src="${c.secImg}" alt="Ambiente de {{nome}}" loading="lazy" decoding="async"></figure><div data-r=""><p class="kicker">{{categoria}} em {{cidade}}</p><h2>${c.secTitulo ?? "Conheça {{nome}}"}</h2><p style="margin:14px 0 24px;color:var(--muted);font-size:18px">${c.secApoio ?? "{{categoria}} em {{cidade}}, com atenção em cada detalhe e atendimento combinado pelo WhatsApp."}</p>${wa(c.cta)}</div></div></section>`
+    : "";
+
+  const passos = `<section class="sec passos" id="processo"><div class="wrap"><div class="sec-head" data-r=""><h2>${c.passosTitulo}</h2></div><div class="steps">${c.passos.map(([t, d], i) => `<div class="step" data-r="" style="--d:${i * 80}ms"><b>0${i + 1}</b><strong>${t}</strong><p>${d}</p></div>`).join("")}</div></div></section>`;
+
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nome}} | {{cidade}}</title>
+<meta name="description" content="{{categoria}} em {{cidade}}. Nota {{nota}} em {{avaliacoes}} avaliações no Google.">
+${RICH_HEAD_JS}
+<style>
+${f.face}
+:root{--fh:${f.head};--fb:${f.body};${c.tema}}
+${RICH_BASE_CSS}
+${NICHO_CSS}
+${c.extraCss ?? ""}
+</style>
+</head>
+<body>
+${renderNav([["#servicos", "Serviços"], ["#processo", "Como funciona"], ["#avaliacoes", "Avaliações"], ["#duvidas", "Dúvidas"]], "Falar no WhatsApp")}
+<main>
+${hero}
+${fatos}
+<section class="sec" id="servicos"><div class="wrap">${cab}${servicos}</div></section>
+${passos}
+${secFoto}
+${renderDepoimentos(c.depoTitulo, c.depos)}
+${renderFaq(c.faqTitulo, c.faqApoio, c.cta, c.faq)}
+</main>
+${renderFinalCta({ titulo: c.finalTitulo, sub: c.finalSub, cta: c.cta, horario: c.horario, fundoImg: c.secImg ?? c.heroImg, mobCta: c.cta })}
+${RICH_FOOT_JS}
+</body>
+</html>`;
+  return { slug: c.slug, nome: c.nome, resumo: c.resumo, html, exemplo: c.exemplo };
+}
+
+const CLARO = "--bg:#faf6f1;--surface:#f0e8df;--ink:#1f1716;--muted:#5d4f4b;--line:rgba(31,23,22,.13);--dark:#2a1a1c;--dark-ink:#faf1ea;--dark-muted:rgba(250,241,234,.78);--accent-ink:#fff;--nav-bg:rgba(250,246,241,.9)";
+
+export const MODELOS_NICHOS_V2: ModeloPronto[] = [
+  montarNicho({
+    slug: "garimpo-estetica-rose",
+    nome: "Estética · clínica de rosé e areia (arco editorial)",
+    resumo: "Estética avançada em rosé-terra e areia, hero com foto em arco, 4 protocolos, avaliação personalizada em 3 passos e WhatsApp.",
+    fontes: "editorial",
+    tema: `${CLARO};--accent:#97444c;--accent-text:#97444c;--estrela:#8a5c12;--r-foto:240px 240px 28px 28px;--r-md:26px`,
+    extraCss: ".g-final::after{background:linear-gradient(180deg,rgba(0,0,0,.05),var(--dark) 68%)}.g-final-bg img{opacity:.45}",
+    hero: "split",
+    heroImg: "/modelos/estetica/spa.jpg",
+    heroAlt: "Sala de atendimento de {{nome}}",
+    secImg: "/modelos/estetica/studio.jpg",
+    kicker: "{{categoria}} · {{cidade}}",
+    h1: `Seu cuidado, com <em>calma</em> e critério`,
+    sub: "Protocolos faciais e corporais indicados depois de uma avaliação individual, para resultado natural e sem promessas milagrosas.",
+    cta: "Agendar avaliação",
+    ctaSec: "Ver localização",
+    fatos: [["{{nota}}", "nota média no Google"], ["{{avaliacoes}}", "avaliações de clientes"], ["{{cidade}}", "atendimento com hora marcada"]],
+    servTitulo: "Protocolos pensados para a sua pele e o seu corpo",
+    servApoio: "Cada plano começa na avaliação e respeita o seu ritmo, a sua rotina e o que você quer mudar.",
+    servEstilo: "cards",
+    servicos: [
+      ["Pele", "Limpeza e renovação da pele", "Higienização profunda, peelings e tecnologias para viço, textura e controle de oleosidade."],
+      ["Face", "Harmonização facial", "Planejamento conservador que realça traços sem descaracterizar a expressão."],
+      ["Corpo", "Modelagem e drenagem", "Técnicas manuais e aparelhos para retenção, contorno e sensação de leveza."],
+      ["Bem-estar", "Rituais de relaxamento", "Sessões de spa para desacelerar, com pós-atendimento orientado para casa."],
+    ],
+    passosTitulo: "Do primeiro contato ao resultado",
+    passos: [
+      ["Conversa pelo WhatsApp", "Você conta o que deseja e escolhe um horário sem compromisso."],
+      ["Avaliação individual", "Análise da pele e do histórico para montar um plano realista."],
+      ["Sessões e acompanhamento", "Protocolo aplicado com revisões para ajustar o que for preciso."],
+    ],
+    depoTitulo: "Quem já cuidou da pele aqui",
+    depos: [
+      { texto: "Fui muito bem recebida e tudo foi explicado antes de começar. Saí confiante e com a pele ótima.", autor: "Cliente do Google", inicial: "C" },
+      { texto: "Ambiente tranquilo, atendimento atencioso e resultado natural. Voltei para a manutenção.", autor: "Cliente do Google", inicial: "C" },
+      { texto: "Horário respeitado e nenhuma pressa na avaliação. Recomendo de olhos fechados.", autor: "Cliente do Google", inicial: "C" },
+    ],
+    faqTitulo: "Antes de agendar",
+    faqApoio: "Ficou alguma dúvida? Responderemos pelo WhatsApp, sem compromisso.",
+    faq: [
+      ["A primeira avaliação é obrigatória?", "Sim. Ela define o protocolo mais seguro e adequado para o seu caso."],
+      ["Quanto tempo dura cada sessão?", "Varia conforme o procedimento. Você recebe a estimativa já no agendamento."],
+      ["Preciso de cuidados depois?", "Sim, a equipe entrega orientações simples de pós-atendimento ao final de cada sessão."],
+      ["Posso remarcar um horário?", "Pode, avisando com antecedência pelo WhatsApp."],
+    ],
+    finalTitulo: "Reserve o seu momento de cuidado",
+    finalSub: "Fale com a equipe de {{nome}} e agende a sua avaliação.",
+    horario: "Segunda a sábado, com hora marcada",
+    exemplo: { nome: "Studio Lúmen Estética Avançada", categoria: "Clínica de estética", cidade: "Belo Horizonte, MG", endereco: "Rua Sergipe, 1120, Savassi, Belo Horizonte - MG", telefone: "(31) 99871-4402", nota: "4,9", nota_numero: "4.9", avaliacoes: "187" },
+  }),
+  montarNicho({
+    slug: "garimpo-saude-clinica-azul",
+    nome: "Saúde · clínica médica em azul-petróleo (claro e direto)",
+    resumo: "Clínica multiprofissional em azul-petróleo e branco, hero largo, especialidades em grade de 3, passo a passo da consulta e agendamento por WhatsApp.",
+    fontes: "jakarta",
+    tema: "--bg:#f5f9fb;--surface:#e6eff4;--ink:#0d2a3a;--muted:#455f6d;--line:rgba(13,42,58,.13);--dark:#0d2a3a;--dark-ink:#f2f9fc;--dark-muted:rgba(242,249,252,.8);--accent:#0b6580;--accent-text:#0b6580;--accent-ink:#fff;--estrela:#8a5c12;--nav-bg:rgba(245,249,251,.92);--fw:700;--r-btn:14px;--r-md:18px;--r-foto:22px",
+    extraCss: ".hero h1{letter-spacing:-.035em;font-size:clamp(38px,5.8vw,68px);line-height:1.04}.card h3{font-size:22px;letter-spacing:-.02em}.step b{font-size:36px}.fato b{font-size:34px}",
+    hero: "wide",
+    heroImg: "/modelos/clinica/medico-2.webp",
+    heroAlt: "Consulta de rotina na clínica {{nome}}",
+    secImg: "/modelos/clinica/p39192339.webp",
+    secTitulo: "Como é o atendimento",
+    secApoio: "Consultas com escuta, exame clínico e explicações claras, do primeiro contato ao retorno.",
+    kicker: "{{categoria}} · {{cidade}}",
+    h1: "Atendimento de saúde com escuta, clareza e agenda fácil",
+    sub: "Consultas e acompanhamento com profissionais que explicam cada passo, no seu tempo e perto de casa.",
+    cta: "Marcar consulta",
+    ctaSec: "Como chegar",
+    fatos: [["{{nota}}", "nota no Google"], ["{{avaliacoes}}", "avaliações de pacientes"], ["{{cidade}}", "atendimento presencial"]],
+    servTitulo: "Cuidado para cada fase",
+    servApoio: "Fale com a recepção pelo WhatsApp e descubra qual atendimento faz sentido para o seu caso.",
+    servEstilo: "cards",
+    servicos: [
+      ["Consulta", "Avaliação clínica geral", "Primeira conversa para entender histórico, sintomas e definir os próximos passos."],
+      ["Prevenção", "Check-up e exames", "Orientação sobre exames de rotina e acompanhamento dos resultados."],
+      ["Acompanhamento", "Retornos e doenças crônicas", "Plano de cuidado contínuo, com retornos combinados e metas claras."],
+    ],
+    passosTitulo: "Como é a sua consulta",
+    passos: [
+      ["Agende pelo WhatsApp", "A recepção confirma data, horário e o que levar."],
+      ["Seja atendido sem pressa", "Escuta atenta, exame clínico e explicações em linguagem simples."],
+      ["Siga com acompanhamento", "Orientações por escrito e retorno quando necessário."],
+    ],
+    depoTitulo: "O que os pacientes dizem",
+    depos: [
+      { texto: "Fui ouvido com atenção e saí sabendo exatamente o que fazer. Equipe educada e pontual.", autor: "Paciente do Google", inicial: "P" },
+      { texto: "Agendamento fácil e clínica bem organizada. Não esperei além do combinado.", autor: "Paciente do Google", inicial: "P" },
+      { texto: "Atendimento humano e explicações claras. Passei a indicar para a família.", autor: "Paciente do Google", inicial: "P" },
+    ],
+    faqTitulo: "Dúvidas frequentes",
+    faqApoio: "Se não encontrou a sua resposta, a recepção ajuda pelo WhatsApp.",
+    faq: [
+      ["Como marco uma consulta?", "Pelo botão de WhatsApp. A recepção responde com os horários disponíveis."],
+      ["Preciso levar exames anteriores?", "Sim, se tiver. Eles ajudam a avaliar a sua evolução com mais precisão."],
+      ["Atendem convênios?", "Consulte a recepção pelo WhatsApp para saber as formas de atendimento."],
+      ["Posso remarcar?", "Pode, com aviso prévio, pelo mesmo canal."],
+    ],
+    finalTitulo: "Cuide da sua saúde sem complicação",
+    finalSub: "Chame {{nome}} no WhatsApp e agende o seu atendimento.",
+    horario: "Segunda a sexta, com hora marcada",
+    exemplo: { nome: "Clínica Vida Plena", categoria: "Clínica médica", cidade: "Curitiba, PR", endereco: "Rua Marechal Deodoro, 630, Centro, Curitiba - PR", telefone: "(41) 3224-7780", nota: "4,8", nota_numero: "4.8", avaliacoes: "246" },
+  }),
+  montarNicho({
+    slug: "garimpo-nutricao-oliva",
+    nome: "Nutrição · consultório em verde-oliva e creme (leve e prático)",
+    resumo: "Nutrição acolhedora em creme e verde-oliva, hero em duas colunas, 4 frentes de atendimento, plano em 3 passos e WhatsApp.",
+    fontes: "bricolage",
+    tema: "--bg:#f8f6ec;--surface:#ecebd9;--ink:#1f2a1b;--muted:#51604a;--line:rgba(31,42,27,.14);--dark:#243420;--dark-ink:#f6f6e8;--dark-muted:rgba(246,246,232,.8);--accent:#4a6a2a;--accent-text:#4a6a2a;--accent-ink:#fff;--estrela:#7d5a10;--nav-bg:rgba(248,246,236,.92);--fw:600;--r-foto:36px;--r-md:28px",
+    extraCss: ".hero h1{letter-spacing:-.04em;font-size:clamp(40px,6.4vw,76px);line-height:1}.card{background:#fff}.hero-foto{aspect-ratio:1/1}",
+    hero: "split",
+    heroImg: "/modelos/nutricao/comportamental.jpg",
+    heroAlt: "Refeição equilibrada preparada para o plano alimentar de {{nome}}",
+    secImg: "/modelos/bento/nutricao-1.webp",
+    secTitulo: "Como é a consulta",
+    secApoio: "Conversa sobre hábitos, rotina e exames, com plano individual e trocas para o dia a dia.",
+    kicker: "{{categoria}} · {{cidade}}",
+    h1: "Comer bem pode ser simples e caber na sua rotina",
+    sub: "Plano alimentar individual, sem dietas da moda e sem terrorismo nutricional. Foco no que funciona para você.",
+    cta: "Agendar consulta",
+    ctaSec: "Ver endereço",
+    fatos: [["{{nota}}", "nota no Google"], ["{{avaliacoes}}", "avaliações de pacientes"], ["{{cidade}}", "presencial e online"]],
+    servTitulo: "Atendimento para cada objetivo",
+    servApoio: "Escolha a frente que combina com o seu momento. Na consulta ajustamos tudo à sua realidade.",
+    servEstilo: "cards",
+    servicos: [
+      ["Emagrecimento", "Perda de peso com saúde", "Estratégia gradual, sem restrição extrema e com acompanhamento de perto."],
+      ["Esportiva", "Performance e composição corporal", "Alimentação ajustada ao treino, à recuperação e aos seus objetivos."],
+      ["Clínica", "Condições de saúde e exames", "Plano orientado por exames para glicemia, colesterol, intestino e outras demandas."],
+      ["Comportamental", "Relação com a comida", "Apoio para reduzir culpa, compulsão e ciclos de restrição e exagero."],
+    ],
+    passosTitulo: "Seu plano em 3 passos",
+    passos: [
+      ["Primeira consulta", "Conversa sobre hábitos, rotina, exames e objetivos."],
+      ["Plano individual", "Cardápio realista, com trocas e orientações para o dia a dia."],
+      ["Retorno e ajustes", "Revisão das medidas e do que pode melhorar na rotina."],
+    ],
+    depoTitulo: "Histórias de quem mudou a rotina",
+    depos: [
+      { texto: "Finalmente um plano que cabe na minha semana. Sem radicalismo e com resultado que se mantém.", autor: "Paciente do Google", inicial: "P" },
+      { texto: "Fui ouvida de verdade. As orientações foram claras e fáceis de seguir.", autor: "Paciente do Google", inicial: "P" },
+      { texto: "Melhorei meus exames e minha disposição. Atendimento muito humano.", autor: "Paciente do Google", inicial: "P" },
+    ],
+    faqTitulo: "Perguntas comuns",
+    faqApoio: "Tire as suas dúvidas antes de marcar. A resposta chega pelo WhatsApp.",
+    faq: [
+      ["Atende online?", "Verifique a disponibilidade pelo WhatsApp. O atendimento online segue a mesma estrutura da consulta presencial."],
+      ["Preciso de exames?", "Se tiver exames recentes, leve. Se não tiver, avaliamos a necessidade na consulta."],
+      ["Terei que cortar alimentos que gosto?", "A proposta é adaptar o plano à sua rotina e às suas preferências."],
+      ["Quantos retornos são necessários?", "Depende do objetivo. O ritmo é combinado com você."],
+    ],
+    finalTitulo: "Dê o primeiro passo com calma",
+    finalSub: "Fale com {{nome}} no WhatsApp e agende a sua consulta.",
+    horario: "Segunda a sexta, com hora marcada",
+    exemplo: { nome: "Nutri Helena Prado", categoria: "Nutricionista", cidade: "Florianópolis, SC", endereco: "Rua Bocaiúva, 2090, Centro, Florianópolis - SC", telefone: "(48) 99133-5820", nota: "5,0", nota_numero: "5.0", avaliacoes: "98" },
+  }),
+  montarNicho({
+    slug: "garimpo-gastronomia-noturno",
+    nome: "Gastronomia · bistrô noturno em brasa e âmbar (cardápio em destaque)",
+    resumo: "Bistrô de ambiente escuro em carvão e âmbar, hero em tela cheia, cardápio em duas colunas, experiência em 3 passos e reserva por WhatsApp.",
+    fontes: "editorial",
+    tema: "--bg:#171210;--surface:#221a16;--ink:#f3e8d6;--muted:#c9b9a3;--line:rgba(243,232,214,.16);--dark:#0f0b09;--dark-ink:#f3e8d6;--dark-muted:rgba(243,232,214,.8);--accent:#d9a441;--accent-text:#e6b85a;--accent-ink:#17110d;--estrela:#e6b85a;--estrela-destaque:#2a1a0c;--nav-bg:rgba(23,18,16,.9);--card-bg:#221a16;--r-btn:999px",
+    extraCss: ".g-nav{border-color:rgba(243,232,214,.16);box-shadow:none}.g-links a:hover{background:#221a16}.g-final{background:var(--dark)}.passos{background:#1d1613}.step{background:#171210}.g-depo-card.destaque{background:#d9a441;color:#17110d}.g-depo-card.destaque figcaption i{color:#17110d}.g-depo-card figcaption i{background:#171210;color:#f3e8d6}.g-faq-box,.g-faq-list details{background:#221a16}.g-faq-list details[open]{background:#2a201b}.g-faq-list summary svg{background:#171210}.menu h3{font-size:34px}.menu .row{padding:26px 0}",
+    hero: "full",
+    heroImg: "/modelos/gastronomia/hero.jpg",
+    heroAlt: "Prato servido no {{nome}}",
+    secImg: "/modelos/bento/p14219446.webp",
+    secTitulo: "A cozinha começa no mercado",
+    secApoio: "Ingredientes escolhidos na estação, todos os dias, antes de chegarem à brasa.",
+    kicker: "{{categoria}} · {{cidade}}",
+    h1: `Mesa posta, brasa acesa e <em>boa conversa</em>`,
+    sub: "Cozinha autoral com ingredientes de época, serviço atencioso e um salão feito para durar a noite inteira.",
+    cta: "Reservar mesa",
+    ctaSec: "Ver endereço",
+    fatos: [["{{nota}}", "nota no Google"], ["{{avaliacoes}}", "avaliações de clientes"], ["{{cidade}}", "reservas pelo WhatsApp"]],
+    servTitulo: "Do cardápio da casa",
+    servApoio: "Uma amostra do que sai da cozinha. Os pratos mudam conforme a estação e o mercado.",
+    servEstilo: "menu",
+    servicos: [
+      ["Para começar", "Entradas para dividir", "Petiscos frios e quentes, preparados na hora e pensados para abrir a mesa."],
+      ["Da brasa", "Cortes e peixes na grelha", "Carnes e pescados no ponto, com guarnições sazonais."],
+      ["Da cozinha", "Massas e pratos de panela", "Receitas de longo cozimento, com molhos feitos na casa."],
+      ["Para fechar", "Sobremesas e cafés", "Doces de confeitaria própria para terminar bem a noite."],
+    ],
+    passosTitulo: "Como reservar",
+    passos: [
+      ["Chame no WhatsApp", "Informe data, horário e número de pessoas."],
+      ["Receba a confirmação", "A equipe confirma a mesa e anota restrições alimentares."],
+      ["Chegue e aproveite", "Sua mesa é recebida no horário combinado."],
+    ],
+    depoTitulo: "Quem já sentou à mesa",
+    depos: [
+      { texto: "Comida excelente e atendimento atencioso. Ambiente perfeito para jantar sem pressa.", autor: "Cliente do Google", inicial: "C" },
+      { texto: "Pratos bem executados e carta de bebidas caprichada. Voltamos várias vezes.", autor: "Cliente do Google", inicial: "C" },
+      { texto: "Reservei pelo WhatsApp e foi tudo muito simples. Mesa pronta na hora marcada.", autor: "Cliente do Google", inicial: "C" },
+    ],
+    faqTitulo: "Antes de vir",
+    faqApoio: "Reservas, grupos e restrições alimentares são tratados pelo WhatsApp.",
+    faq: [
+      ["Preciso reservar?", "Recomendamos, principalmente em noites de maior movimento."],
+      ["Atendem grupos?", "Sim. Informe o número de pessoas no WhatsApp para organizarmos a mesa."],
+      ["Há opções para restrições alimentares?", "Avise na reserva para a cozinha preparar as adaptações possíveis."],
+      ["O cardápio muda?", "Sim, conforme a estação e a disponibilidade dos ingredientes."],
+    ],
+    finalTitulo: "Sua mesa está esperando",
+    finalSub: "Reserve com {{nome}} pelo WhatsApp.",
+    horario: "Consulte os dias de funcionamento no WhatsApp",
+    exemplo: { nome: "Bistrô Brasa & Sal", categoria: "Restaurante e bistrô", cidade: "São Paulo, SP", endereco: "Rua Fradique Coutinho, 904, Pinheiros, São Paulo - SP", telefone: "(11) 3812-4455", nota: "4,7", nota_numero: "4.7", avaliacoes: "512" },
+  }),
+  montarNicho({
+    slug: "garimpo-salao-cobre",
+    nome: "Salão · beleza em marfim e cobre (vitrine de serviços)",
+    resumo: "Salão de beleza em marfim, preto e cobre, hero em duas colunas, serviços em cards, agendamento em 3 passos e WhatsApp.",
+    fontes: "bricolage",
+    tema: "--bg:#f8f3ec;--surface:#eee4d8;--ink:#1c1613;--muted:#5b4d45;--line:rgba(28,22,19,.14);--dark:#1c1613;--dark-ink:#f8f3ec;--dark-muted:rgba(248,243,236,.8);--accent:#a65530;--accent-text:#a65530;--accent-ink:#fff;--estrela:#8a5410;--nav-bg:rgba(248,243,236,.92);--fw:600;--r-foto:24px 24px 150px 24px;--r-md:20px",
+    extraCss: ".hero h1{letter-spacing:-.04em;font-size:clamp(42px,6.8vw,80px);line-height:1}.card{background:#fff}.card h3{font-size:26px}.g-depo-card.destaque{background:var(--dark);color:var(--dark-ink)}.g-final::after{background:linear-gradient(180deg,rgba(0,0,0,.05),var(--dark) 68%)}.g-final-bg img{opacity:.45}",
+    hero: "split",
+    heroImg: "/modelos/salao/hero.webp",
+    heroAlt: "Ambiente do salão {{nome}}",
+    secImg: "/modelos/estetica/detalhe.jpg",
+    kicker: "{{categoria}} · {{cidade}}",
+    h1: "Cabelo, unhas e autoestima em boas mãos",
+    sub: "Profissionais atentos ao que combina com você. Corte, cor e cuidados com horário marcado e sem fila de espera.",
+    cta: "Agendar horário",
+    ctaSec: "Como chegar",
+    fatos: [["{{nota}}", "nota no Google"], ["{{avaliacoes}}", "avaliações de clientes"], ["{{cidade}}", "horário marcado pelo WhatsApp"]],
+    servTitulo: "O que você encontra no salão",
+    servApoio: "Chame no WhatsApp e escolha o serviço e o melhor horário.",
+    servEstilo: "cards",
+    servicos: [
+      ["Cabelo", "Corte, escova e penteados", "Corte pensado para o seu formato de rosto e a sua rotina de cuidados."],
+      ["Cor", "Coloração, mechas e correção", "Mudanças de cor com avaliação do fio e acompanhamento para manter o brilho."],
+      ["Tratamento", "Hidratação e reconstrução", "Cronograma capilar adaptado ao que o seu cabelo precisa agora."],
+      ["Mãos e pés", "Manicure e pedicure", "Atendimento cuidadoso, com materiais higienizados e acabamento duradouro."],
+      ["Noivas e eventos", "Penteado e maquiagem", "Teste prévio e horário reservado para o seu dia especial."],
+      ["Sobrancelha", "Design e finalização", "Desenho que valoriza o olhar, respeitando o seu traço."],
+    ],
+    passosTitulo: "Agendar é rápido",
+    passos: [
+      ["Escolha o serviço", "Diga o que quer fazer e envie uma foto de referência, se tiver."],
+      ["Combine o horário", "A equipe confirma disponibilidade e duração."],
+      ["Chegue e relaxe", "Atendimento no horário marcado, com cuidado do começo ao fim."],
+    ],
+    depoTitulo: "Clientes que voltam sempre",
+    depos: [
+      { texto: "Saí do salão me sentindo outra. Profissionais atenciosos e ambiente muito agradável.", autor: "Cliente do Google", inicial: "C" },
+      { texto: "A cor ficou exatamente como eu queria. Pontualidade e capricho em tudo.", autor: "Cliente do Google", inicial: "C" },
+      { texto: "Agendei pelo WhatsApp e foi tudo muito simples. Atendimento nota dez.", autor: "Cliente do Google", inicial: "C" },
+    ],
+    faqTitulo: "Dúvidas antes de agendar",
+    faqApoio: "A equipe responde pelo WhatsApp com horários e orientações.",
+    faq: [
+      ["Preciso agendar antes?", "Recomendamos para garantir o seu horário. Chame no WhatsApp."],
+      ["Quanto tempo leva uma coloração?", "Depende do tipo de serviço e do cabelo. A equipe informa a estimativa no agendamento."],
+      ["Posso levar uma foto de referência?", "Pode e ajuda bastante. Envie pelo WhatsApp antes do horário."],
+      ["Atendem noivas?", "Sim. Peça informações sobre teste e reserva de data pelo WhatsApp."],
+    ],
+    finalTitulo: "Seu horário está a um clique",
+    finalSub: "Chame {{nome}} no WhatsApp e reserve o seu atendimento.",
+    horario: "Terça a sábado, com hora marcada",
+    exemplo: { nome: "Salão Ateliê Cobre", categoria: "Salão de beleza", cidade: "Goiânia, GO", endereco: "Av. T-4, 1230, Setor Bueno, Goiânia - GO", telefone: "(62) 99244-1087", nota: "4,8", nota_numero: "4.8", avaliacoes: "321" },
+  }),
+];
+
+MODELOS_EXTRAS.push(...MODELOS_NICHOS_V2);

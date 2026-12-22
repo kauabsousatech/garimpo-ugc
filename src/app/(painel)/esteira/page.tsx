@@ -30,6 +30,10 @@ export default async function Esteira({ searchParams }: { searchParams: Promise<
       semWhatsapp: true,
       conversaPausada: true,
       whatsapp: true,
+      idioma: true,
+      emailContato: true,
+      instagram: true,
+      _count: { select: { previas: true } },
       eventos: { orderBy: { criadoEm: "desc" }, take: 1, where: { tipo: { in: ["MENSAGEM_ENVIADA", "RESPOSTA_RECEBIDA", "NOTA"] } }, select: { texto: true } },
     },
   });
@@ -38,10 +42,25 @@ export default async function Esteira({ searchParams }: { searchParams: Promise<
     nome: n.nome,
     cidade: n.cidade,
     etapa: n.etapa,
+    idioma: n.idioma,
+    temPrevia: n._count.previas > 0,
     ultimo: n.eventos[0]?.texto ?? null,
     quando: quando(n.etapaEm ?? n.criadoEm),
     valor: n.valorFechado ? brl(n.valorFechado) : null,
-    alerta: n.etapa === "DESCARTADO" ? (NOME_MOTIVO[n.motivoDescarte as Motivo] ?? null) : !n.whatsapp ? "Sem WhatsApp cadastrado" : n.semWhatsapp ? "Número sem WhatsApp" : n.conversaPausada ? "Conversa parada" : null,
+    alerta:
+      n.etapa === "DESCARTADO"
+        ? (NOME_MOTIVO[n.motivoDescarte as Motivo] ?? null)
+        : n.conversaPausada
+          ? "Conversa parada"
+          : n.idioma === "en"
+            ? (!n.emailContato && !n.instagram ? "Sem e-mail nem Instagram" : null)
+            : !n.whatsapp && !n.instagram
+              ? "Sem WhatsApp/IG"
+              : !n.whatsapp
+                ? "Só Instagram/E-mail"
+                : n.semWhatsapp
+                  ? "Número sem WhatsApp"
+                  : null,
   }));
   return (
     <>
@@ -81,12 +100,12 @@ export default async function Esteira({ searchParams }: { searchParams: Promise<
               </Form>
             </Gaveta>
             <Link href="/rastro" className="btn btn-acao">
-              <Icone nome="rastro" /> Buscar no Maps
+              <Icone nome="rastro" /> Buscar marcas
             </Link>
           </>
         }
       />
-      {cartoes.length ? <Quadro cartoes={cartoes} /> : <Vazio icone="esteira" titulo={q ? "Nada com esse nome." : "A esteira está vazia."} texto="Busque negócios no Rastro, cadastre à mão ou mande um agente criar pela API (POST /api/v1/negocios)." acao={<Link href="/rastro" className="btn btn-acao btn-sm">Abrir o Rastro</Link>} />}
+      {cartoes.length ? <Quadro cartoes={cartoes} /> : <Vazio icone="esteira" titulo={q ? "Nada com esse nome." : "A esteira está vazia."} texto="Busque marcas na Meta Ad Library, cadastre à mão ou mande um agente criar pela API (POST /api/v1/negocios)." acao={<Link href="/rastro" className="btn btn-acao btn-sm">Buscar marcas</Link>} />}
     </>
   );
 }

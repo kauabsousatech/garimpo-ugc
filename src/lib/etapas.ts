@@ -36,3 +36,9 @@ export const AGENTES: Record<string, string> = {
 
 export const brl = (centavos: number | null | undefined) =>
   ((centavos ?? 0) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+export const usd = (centavos: number | null | undefined) =>
+  ((centavos ?? 0) / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+export const formatarMoeda = (centavos: number | null | undefined, moeda?: string | null) =>
+  String(moeda || "BRL").toUpperCase() === "USD" ? usd(centavos) : brl(centavos);

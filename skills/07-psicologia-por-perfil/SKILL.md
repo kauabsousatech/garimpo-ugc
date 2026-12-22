@@ -8,21 +8,22 @@ description: Adapta o fato de abertura, vocabulário, prova e ritmo ao perfil do
 O perfil define **qual fato abre a conversa e o ritmo** — nunca o tamanho do texto nem o volume de disparos.
 
 ## Referência sob demanda
-- Ler `references/perfis-a-e-e-idosos.md` para detalhes comportamentais dos Perfis A–E, exemplos de abertura por profissão e argumentos para público final 60+ / leigo.
+- Ler `references/perfis-a-e-e-idosos.md` para detalhes comportamentais dos Perfis A–E, exemplos de abertura por nicho e argumentos para público final 60+ / leigo.
+- Ler `10-especialista-5-nichos` para vocabulário real e dores específicas dos 5 nichos prioritários.
 
 ## Ordens Diretas
-1. **Separe quem COMPRA de quem USA na ponta:** identifique o decisor (ex: médico, advogado, gestor) e o cliente final dele (ex: idoso, paciente ansioso, pessoa com pressa no celular).
-2. **Adapte vocabulário e prova:** zero linguagem agressiva com saúde/terapia; zero referência visual fraca para arquiteto/designer; zero papo vago sem mecanismo para engenheiro.
+1. **Separe quem COMPRA de quem USA na ponta:** identifique o decisor (ex: médico, dono de oficina, gestora de estética) e o cliente final dele (ex: idoso, paciente ansioso, pessoa com pressa no celular).
+2. **Adapte vocabulário e prova:** zero linguagem agressiva com saúde/nutrição; zero referência visual fraca para estética/salão; zero papo vago sem mecanismo para oficina/serviços técnicos.
 3. **Fricção Zero para 60+ / leigo:** se o cliente final do lead inclui idosos/leigos, a maior dor oculta é interface complicada (letra pequena, 4 cliques, formulário longo).
 4. **Perfil nunca aumenta volume:** abertura continua com **≤ 3 linhas**, sem pitch, sem preço e sem link.
 
 ## 1. Matriz Rápida: Perfil × Fato × Ritmo
 | Perfil | Fato que abre a conversa | Ritmo e Tom |
 | :--- | :--- | :--- |
-| **A. Técnico / Engenheiro / TI** | Gargalo mensurável no fluxo visível | Lógico, direto, mecanismo claro |
-| **B. Criativo / Arquiteto / Designer** | Como o trabalho aparece no celular | Seletivo, estético, 1 referência limpa |
-| **C. Saúde / Médico / Psicólogo** | Atrito do paciente para agendar | Calmo, ético, sem pressa artificial |
-| **D. Jurídico / Consultor / Finanças** | Curiosos sem filtro consumindo tempo | Sóbrio, credibilidade, regras claras cedo |
+| **A. Técnico / Oficina / Climatização** | Gargalo mensurável no fluxo visível | Lógico, direto, mecanismo claro |
+| **B. Estética / Beleza / Barbearia** | Como o trabalho aparece no celular | Seletivo, estético, 1 referência limpa |
+| **C. Saúde / Médico / Nutrição** | Atrito do paciente para agendar | Calmo, ético, sem pressa artificial |
+| **D. Gastronomia / Restaurante / Café** | Dependência de app e cardápio em PDF | Prático, foco em giro de mesa e margem |
 | **E. Dono / Comércio / Gestor Prático** | Tempo da equipe e retorno em caixa | Curto, chave na mão, zero trabalho extra |
 
 ## 2. Checklist Pré-Envio (4 Pontos)

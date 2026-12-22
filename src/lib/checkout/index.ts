@@ -9,7 +9,7 @@ import { aleatorio, iguais } from "@/lib/cripto";
 import { db } from "@/lib/db";
 import { enviarEmailAdmin } from "@/lib/email";
 import { moverEtapa, registrarEvento } from "@/lib/negocios";
-import { brl } from "@/lib/etapas";
+import { formatarMoeda } from "@/lib/etapas";
 
 /**
  * Cobranças: um link /pagar/{token} que abre o pagamento no provedor ligado.
@@ -29,6 +29,8 @@ export type NovaCobranca = {
   contratoAtivo?: boolean;
   contratoMensalidade?: number | null;
   contratoPrazoDias?: number | null;
+  moeda?: "BRL" | "USD";
+  idioma?: "pt" | "en";
 };
 
 type Criado = { externoId: string | null; urlPagamento: string | null; pixCopiaCola: string | null };
@@ -184,15 +186,33 @@ async function conferirAsaas(v: Valores, linkId: string | null): Promise<boolean
 // ------------------------------------------------------------ comum
 
 export async function criarCobranca(c: NovaCobranca, req?: Request) {
-  const a = await ativo("checkout");
+  let idioma: "pt" | "en" = c.idioma ?? "pt";
+  let moeda: "BRL" | "USD" = c.moeda ?? "BRL";
+  if (c.negocioId && (!c.idioma || !c.moeda)) {
+    const neg = await db.negocio.findUnique({ where: { id: c.negocioId }, select: { idioma: true, moeda: true } });
+    if (neg) {
+      if (!c.idioma && (neg.idioma === "pt" || neg.idioma === "en")) idioma = neg.idioma;
+      if (!c.moeda && (neg.moeda === "BRL" || neg.moeda === "USD")) moeda = neg.moeda;
+    }
+  }
+
+  let a = await ativo("checkout");
+  if (moeda === "USD") {
+    const wise = await integracao("checkout", "wise");
+    if (wise) a = { id: "wise", valores: wise };
+  } else if (moeda === "BRL") {
+    const mp = await integracao("checkout", "mercadopago");
+    if (mp && (!a || a.id === "wise")) a = { id: "mercadopago", valores: mp };
+  }
   if (!a) throw new Error("Nenhum checkout ligado. Escolha um em Conexões → Checkout.");
-  if (!Number.isInteger(c.valor) || c.valor < 100) throw new Error("Valor mínimo: R$ 1,00 (em centavos: 100).");
+  if (!Number.isInteger(c.valor) || c.valor < 100) throw new Error("Valor mínimo: 1,00 (em centavos: 100).");
   const token = aleatorio(12).replace(/[^A-Za-z0-9]/g, "").slice(0, 14) + aleatorio(3).replace(/[^A-Za-z0-9]/g, "");
   const base = await enderecoPublico(req);
   let criado: Criado;
   if (a.id === "mercadopago") criado = await criarMercadoPago(a.valores, c, token, base);
   else if (a.id === "stripe") criado = await criarStripe(a.valores, c, token, base);
   else if (a.id === "asaas") criado = await criarAsaas(a.valores, c, token, base);
+  else if (a.id === "wise") criado = { externoId: null, urlPagamento: String(a.valores.linkPagamento || "") || null, pixCopiaCola: null };
   else if (a.id === "pix_manual")
     criado = { externoId: null, urlPagamento: null, pixCopiaCola: pixCopiaCola({ chave: String(a.valores.chave), nome: String(a.valores.nome), cidade: String(a.valores.cidade), valorCentavos: c.valor, txid: token }) };
   else throw new Error("Checkout desconhecido.");
@@ -209,6 +229,8 @@ export async function criarCobranca(c: NovaCobranca, req?: Request) {
         mensalidadeCentavos: contratoMensalidade,
         prazoDias: contratoPrazoDias,
         clienteNome: c.nomeCliente,
+        idioma,
+        moeda,
       })
     : null;
 
@@ -218,6 +240,8 @@ export async function criarCobranca(c: NovaCobranca, req?: Request) {
       titulo: c.titulo.slice(0, 200),
       descricao: c.descricao ?? null,
       valor: c.valor,
+      moeda,
+      idioma,
       email: c.email ?? null,
       nomeCliente: c.nomeCliente ?? null,
       provedor: a.id,
@@ -232,7 +256,7 @@ export async function criarCobranca(c: NovaCobranca, req?: Request) {
     },
   });
   if (c.negocioId) {
-    await registrarEvento({ negocioId: c.negocioId, agente: c.agenteNome ? "AGENTE" : "CHECKOUT", agenteNome: c.agenteNome, tipo: "COBRANCA", texto: `Link de pagamento: ${c.titulo} (${brl(c.valor)})` });
+    await registrarEvento({ negocioId: c.negocioId, agente: c.agenteNome ? "AGENTE" : "CHECKOUT", agenteNome: c.agenteNome, tipo: "COBRANCA", texto: `Link de pagamento: ${c.titulo} (${formatarMoeda(c.valor, moeda)})` });
   }
   return { ...cobranca, link: `${base}/pagar/${token}` };
 }
@@ -261,9 +285,9 @@ export async function confirmarPagamento(cobrancaId: string, como: "provedor" | 
   const c = await db.cobranca.findUniqueOrThrow({ where: { id: cobrancaId } });
   if (c.negocioId) {
     const n = await db.negocio.findUnique({ where: { id: c.negocioId }, select: { valorFechado: true } });
-    await registrarEvento({ negocioId: c.negocioId, agente: "CHECKOUT", tipo: "PAGAMENTO", texto: `Pagou ${brl(c.valor)} (${c.titulo})${como === "manual" ? " · confirmado à mão" : ""}` });
+    await registrarEvento({ negocioId: c.negocioId, agente: "CHECKOUT", tipo: "PAGAMENTO", texto: `Pagou ${formatarMoeda(c.valor, c.moeda)} (${c.titulo})${como === "manual" ? " · confirmado à mão" : ""}` });
     await moverEtapa(c.negocioId, "FECHADO", { agente: "CHECKOUT" }, { valorFechado: (n?.valorFechado ?? 0) + c.valor });
   }
-  await enviarEmailAdmin(`Pagamento recebido: ${brl(c.valor)}`, `<p><b>${c.titulo}</b> foi pago${c.nomeCliente ? ` por ${c.nomeCliente}` : ""}${c.email ? ` (${c.email})` : ""}.</p>`).catch(() => null);
+  await enviarEmailAdmin(`Pagamento recebido: ${formatarMoeda(c.valor, c.moeda)}`, `<p><b>${c.titulo}</b> foi pago${c.nomeCliente ? ` por ${c.nomeCliente}` : ""}${c.email ? ` (${c.email})` : ""}.</p>`).catch(() => null);
   return true;
 }

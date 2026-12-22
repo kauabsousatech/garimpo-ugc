@@ -1,5 +1,5 @@
 import { blake3Hex } from "@/lib/blake3";
-import { brl } from "@/lib/etapas";
+import { formatarMoeda } from "@/lib/etapas";
 
 export type ConfigContrato = {
   ativoPadrao: boolean;
@@ -15,53 +15,58 @@ export type ConfigContrato = {
   modelo: string;
 };
 
-export const MODELO_CONTRATO_PADRAO = `CONTRATO DE CRIAÇÃO DE LANDING PAGE E MANUTENÇÃO
+export const MODELO_CONTRATO_UGC_PT = `CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE CRIATIVOS UGC EM VÍDEO
 
 CONTRATADA: {{empresa}}, CPF/CNPJ {{documento_empresa}}, WhatsApp {{whatsapp_empresa}}, e-mail {{email_empresa}}.
 CONTRATANTE: {{cliente}}, CPF/CNPJ {{documento_cliente}}.
 
-1. OBJETO E ENTREGA DA LANDING PAGE (LP)
-1.1. A CONTRATADA desenvolverá e publicará 1 (uma) Landing Page para o negócio do CONTRATANTE ({{titulo}}), baseada na prévia visual apresentada, contendo apresentação do negócio, serviços/produtos, informações de contato e botão direto para WhatsApp.
-1.2. Prazo de entrega: até {{prazo_dias}} dias úteis após a confirmação do pagamento e o envio dos materiais pelo CONTRATANTE (logotipo, fotos, textos ou informações essenciais). Caso o envio de materiais atrase, o prazo fica pausado até o recebimento.
-1.3. Ajustes inclusos: estão inclusas até 2 (duas) rodadas de revisão (alteração de textos, fotos, cores e links) solicitadas em até 7 dias após a entrega. Novas páginas, sistemas, identidade visual do zero ou refações fora do escopo serão orçadas à parte.
+1. OBJETO E ENTREGA DOS CRIATIVOS
+1.1. A CONTRATADA produzirá e entregará os criativos em vídeo UGC para {{titulo}}, com foco em testes de retenção (variações de hook nos 3 segundos iniciais) para veiculação em Meta Ads / TikTok Ads.
+1.2. Prazo de entrega: até {{prazo_dias}} dias úteis (48h a 72h) após a confirmação do pagamento e envio do briefing/link do produto.
+1.3. Revisões inclusas: 1 (uma) rodada de ajustes por criativo (legendas, ritmo de corte ou texto na tela) solicitada em até 7 dias após a entrega.
 
-2. VALORES E FORMA DE PAGAMENTO
-2.1. Criação da Landing Page (pagamento único): {{valor_lp}}.
-2.2. Plano Mensal de Hospedagem e Manutenção (opcional): {{bloco_mensalidade}}
+2. VALORES E RECORRÊNCIA
+2.1. Pacote contratado: {{valor_lp}}.
+2.2. Plano Mensal de Criativos (opcional): {{bloco_mensalidade}}
 
-3. DOMÍNIO, HOSPEDAGEM E PROPRIEDADE
-3.1. Domínio (ex.: suaempresa.com.br): o registro e a titularidade pertencem integralmente ao CONTRATANTE (registrado em seu CPF/CNPJ), que é responsável pela taxa anual de renovação junto ao registrador (ex.: Registro.br). A CONTRATADA poderá atuar como contato técnico apenas para configurar o DNS.
-3.2. Propriedade do site: após o pagamento integral do valor da LP (cláusula 2.1), os arquivos da página pertencem ao CONTRATANTE.
-3.3. Hospedagem: com plano mensal ativo, a hospedagem, certificado SSL e disponibilidade ficam sob gestão da CONTRATADA. Sem plano mensal (ou após cancelamento), a CONTRATADA entregará os arquivos estáticos da LP em até 5 dias úteis para que o CONTRATANTE hospede onde preferir.
+3. DIREITOS DE USO EM ANÚNCIOS PAGOS
+3.1. Após o pagamento integral, o CONTRATANTE recebe licença perpétua e irrestrita de veiculação dos vídeos entregues em tráfego pago (Meta Ads, TikTok Ads, YouTube Shorts) e orgânico da marca.
 
-4. PLANO MENSAL DE MANUTENÇÃO (QUANDO CONTRATADO)
-4.1. Inclui hospedagem ativa, certificado SSL, monitoramento técnico e até {{alteracoes_mes}} pequenas atualizações por mês (troca de telefone, endereço, preços, banners, fotos ou textos — não acumuláveis).
-4.2. Sem fidelidade: o CONTRATANTE pode cancelar a qualquer momento, sem multa, avisando pelo WhatsApp ou e-mail com 15 dias de antecedência do próximo vencimento. O serviço permanece ativo até o fim do período já pago.
-4.3. Atraso: inadimplência superior a 15 dias autoriza a suspensão temporária da hospedagem e do suporte até regularização. Os arquivos permanecem guardados por até 30 dias após a suspensão.
+4. ACEITE ELETRÔNICO E FORO
+4.1. As partes reconhecem a validade jurídica deste contrato mediante aceite eletrônico neste link (Lei nº 14.063/2020), eleito o foro de {{cidade_empresa}}.`;
 
-5. RESPONSABILIDADES E GARANTIAS
-5.1. O CONTRATANTE é responsável pela veracidade das informações, preços e direitos de uso das imagens e marcas enviadas para publicação.
-5.2. A CONTRATADA entrega a página funcional e otimizada para celular, mas não garante volume mínimo de contatos ou vendas, que dependem de tráfego, oferta e atendimento do CONTRATANTE.
-5.3. Garantia técnica: eventuais falhas técnicas na página entregue serão corrigidas sem custo por 90 dias após a publicação, desde que o código não tenha sido alterado por terceiros.
+export const MODELO_CONTRATO_UGC_EN = `CREATIVE SERVICES & PAID AD USAGE RIGHTS AGREEMENT
 
-6. CANCELAMENTO, ARREPENDIMENTO E COMPROVAÇÃO DE ENTREGA
-6.1. Direito de arrependimento: conforme o Art. 49 do Código de Defesa do Consumidor, o CONTRATANTE pode desistir da contratação em até 7 (sete) dias corridos a partir do pagamento, com reembolso integral.
-6.2. Prova de entrega: a publicação da página no endereço combinado, os registros de aprovação pelo WhatsApp e este termo aceito eletronicamente constituem comprovação plena da prestação do serviço para todos os fins legais e bancários.
+PROVIDER: {{empresa}}, ID/Tax {{documento_empresa}}, Email {{email_empresa}}.
+CLIENT: {{cliente}}, ID/Tax {{documento_cliente}}.
 
-7. ACEITE ELETRÔNICO E FORO
-7.1. As partes reconhecem a validade jurídica deste contrato mediante aceite eletrônico (clique de confirmação neste link), nos termos da Lei nº 14.063/2020.
-7.2. Fica eleito o foro da comarca de {{cidade_empresa}} para dirimir eventuais dúvidas, ressalvado o foro do domicílio do consumidor quando aplicável por lei.`;
+1. SCOPE & DELIVERABLES
+1.1. PROVIDER will produce and deliver AI-assisted UGC video ad creatives for {{titulo}}, structured around 3-second hook variations for Meta Ads / TikTok Ads testing.
+1.2. Turnaround time: {{prazo_dias}} business days (48–72h) from payment confirmation and product brief/URL receipt.
+1.3. Revisions: 1 (one) revision round per creative (captions, pacing, on-screen text) requested within 7 days of delivery.
+
+2. FEES & RETAINER
+2.1. Package fee: {{valor_lp}}.
+2.2. Monthly Creative Retainer (optional): {{bloco_mensalidade}}
+
+3. PAID AD USAGE RIGHTS
+3.1. Upon full payment, CLIENT is granted perpetual, worldwide paid and organic advertising usage rights for all delivered creatives across Meta, TikTok, and YouTube.
+
+4. ELECTRONIC ACCEPTANCE
+4.1. Both parties agree this electronic click-wrap acceptance constitutes a binding agreement.`;
+
+export const MODELO_CONTRATO_PADRAO = MODELO_CONTRATO_UGC_PT;
 
 export const CONTRATO_PADRAO: ConfigContrato = {
   ativoPadrao: true,
   empresa: "",
   documento: "",
-  whatsapp: "",
-  email: "",
+  whatsapp: "+55 61 99506-3917",
+  email: "kauabsousatech@gmail.com",
   cidade: "",
   prazoDias: 3,
-  valorMensalPadrao: 9700,
-  alteracoesMes: 3,
+  valorMensalPadrao: 240000,
+  alteracoesMes: 1,
   modelo: MODELO_CONTRATO_PADRAO,
 };
 
@@ -92,17 +97,22 @@ export type DadosRenderContrato = {
   prazoDias?: number | null;
   clienteNome?: string | null;
   clienteDoc?: string | null;
+  idioma?: "pt" | "en";
+  moeda?: "BRL" | "USD";
 };
 
 export function renderizarContrato(d: DadosRenderContrato): string {
   const cfg = d.config;
+  const moeda = d.moeda ?? (d.idioma === "en" ? "USD" : "BRL");
   const mensal = d.mensalidadeCentavos ?? 0;
   const blocoMensalidade =
     mensal > 0
       ? d.incluiMensalidade
-        ? `${brl(mensal)}/mês — CONTRATADO neste aceite (sem fidelidade).`
-        : `${brl(mensal)}/mês — opcional (não incluído neste aceite; pode ser ativado posteriormente).`
-      : "Não incluído nesta proposta.";
+        ? `${formatarMoeda(mensal, moeda)}/mês`
+        : `${formatarMoeda(mensal, moeda)}/mês (opcional / optional)`
+      : d.idioma === "en"
+        ? "Not included in this order."
+        : "Não incluído nesta proposta.";
 
   const mapa: Record<string, string> = {
     empresa: cfg.empresa || "[Nome da Contratada]",
@@ -110,17 +120,17 @@ export function renderizarContrato(d: DadosRenderContrato): string {
     whatsapp_empresa: cfg.whatsapp || "[WhatsApp da Contratada]",
     email_empresa: cfg.email || "[E-mail da Contratada]",
     cidade_empresa: cfg.cidade || "[Cidade/UF]",
-    cliente: d.clienteNome?.trim() || "[Nome do Contratante]",
-    documento_cliente: d.clienteDoc?.trim() ? formatarDocumento(d.clienteDoc) : "[CPF/CNPJ do Contratante]",
+    cliente: d.clienteNome?.trim() || (d.idioma === "en" ? "[Client Name]" : "[Nome do Contratante]"),
+    documento_cliente: d.clienteDoc?.trim() ? formatarDocumento(d.clienteDoc) : (d.idioma === "en" ? "[Tax ID]" : "[CPF/CNPJ do Contratante]"),
     titulo: d.titulo,
-    valor_lp: brl(d.valorCentavos),
-    valor_mensal: mensal > 0 ? `${brl(mensal)}/mês` : "não contratado",
+    valor_lp: formatarMoeda(d.valorCentavos, moeda),
+    valor_mensal: mensal > 0 ? `${formatarMoeda(mensal, moeda)}/mês` : "—",
     bloco_mensalidade: blocoMensalidade,
     prazo_dias: String(d.prazoDias || cfg.prazoDias || 3),
-    alteracoes_mes: String(cfg.alteracoesMes || 3),
+    alteracoes_mes: String(cfg.alteracoesMes || 1),
   };
 
-  const base = cfg.modelo?.trim() || MODELO_CONTRATO_PADRAO;
+  const base = d.idioma === "en" ? MODELO_CONTRATO_UGC_EN : (cfg.modelo?.trim() || MODELO_CONTRATO_PADRAO);
   return base.replace(/\{\{\s*([a-z0-9_]+)\s*\}\}/gi, (_, k: string) => mapa[k.toLowerCase()] ?? `{{${k}}}`);
 }
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
 
@@ -10,7 +10,7 @@ import { conferirPagamento } from "@/lib/checkout";
 import { configContrato, configGeral } from "@/lib/config";
 import { renderizarContrato } from "@/lib/contrato";
 import { db } from "@/lib/db";
-import { brl } from "@/lib/etapas";
+import { formatarMoeda } from "@/lib/etapas";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Pagamento", robots: { index: false } };
@@ -37,6 +37,8 @@ export default async function Pagar({ params, searchParams }: { params: Promise<
       mensalidadeCentavos: c.contratoMensalidade,
       prazoDias: c.contratoPrazoDias,
       clienteNome: c.nomeCliente,
+      idioma: c.idioma === "en" ? "en" : "pt",
+      moeda: c.moeda === "USD" ? "USD" : "BRL",
     });
   const qrManual = aberta && !precisaAceitar && c.provedor === "pix_manual" && c.pixCopiaCola ? await QRCode.toDataURL(c.pixCopiaCola, { margin: 1, width: 440 }) : null;
 
@@ -49,7 +51,7 @@ export default async function Pagar({ params, searchParams }: { params: Promise<
             <p className="text-[13px] text-tinta-3">{c.nomeCliente ? `Para ${c.nomeCliente}` : "Pagamento"}</p>
             <h1 className="mt-1 text-[20px] font-semibold leading-snug">{c.titulo}</h1>
             {c.descricao && <p className="mt-1.5 whitespace-pre-line text-[14px] text-tinta-2">{c.descricao}</p>}
-            <p className="num mt-4 text-[34px] font-medium leading-none">{brl(c.valor)}</p>
+            <p className="num mt-4 text-[34px] font-medium leading-none">{formatarMoeda(c.valor, c.moeda)}</p>
           </div>
 
           {c.contratoAtivo && c.contratoAceitoEm && (
@@ -67,7 +69,7 @@ export default async function Pagar({ params, searchParams }: { params: Promise<
             {c.status === "PAGA" ? (
               <div className="text-center">
                 <p className="text-[18px] font-semibold text-ok">Pagamento confirmado</p>
-                <p className="mt-1 text-[14px] text-tinta-3">Obrigado! Pode fechar esta página.</p>
+                <p className="mt-1 text-[14px] text-tinta-3">Obrigado! Pode fechar esta pÃ¡gina.</p>
                 {c.contratoAtivo && (
                   <Link href={`/pagar/${c.token}/contrato`} target="_blank" className="btn btn-linha btn-sm mt-4">
                     Baixar via do contrato (PDF)
@@ -75,7 +77,7 @@ export default async function Pagar({ params, searchParams }: { params: Promise<
                 )}
               </div>
             ) : c.status === "CANCELADA" || vencida ? (
-              <p className="text-center text-[15px] text-tinta-2">Este link {vencida ? "venceu" : "foi cancelado"}. Peça um novo para quem enviou.</p>
+              <p className="text-center text-[15px] text-tinta-2">Este link {vencida ? "venceu" : "foi cancelado"}. PeÃ§a um novo para quem enviou.</p>
             ) : precisaAceitar ? (
               <AceiteContrato
                 token={c.token}
@@ -88,7 +90,7 @@ export default async function Pagar({ params, searchParams }: { params: Promise<
                 <PixMercadoPago token={c.token} email={c.email} />
                 {c.urlPagamento && (
                   <a href={c.urlPagamento} className="btn btn-linha btn-lg w-full">
-                    Pagar com cartão
+                    Pagar com cartÃ£o
                   </a>
                 )}
               </div>
@@ -97,7 +99,7 @@ export default async function Pagar({ params, searchParams }: { params: Promise<
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {qrManual && <img src={qrManual} alt="QR code do Pix" width={220} height={220} className="rounded-lg border border-linha bg-white p-2" />}
                 <code className="num w-full break-all rounded-lg bg-rebaixo p-3 text-left text-[12px]">{c.pixCopiaCola}</code>
-                <Copiar texto={c.pixCopiaCola} rotulo="Copiar código Pix" className="btn btn-acao w-full" />
+                <Copiar texto={c.pixCopiaCola} rotulo="Copiar cÃ³digo Pix" className="btn btn-acao w-full" />
                 <p className="text-[13px] text-tinta-3">Depois de pagar, mande o comprovante para quem enviou o link.</p>
               </div>
             ) : c.urlPagamento ? (

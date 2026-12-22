@@ -23,6 +23,28 @@ export async function enviarEmail(para: string, assunto: string, html: string) {
   if (!resp.ok) throw new Error(`Resend respondeu ${resp.status}: ${(await resp.text()).slice(0, 200)}`);
 }
 
+/** Envia cold email limpo (sem rodapé promocional) via Resend. */
+export async function enviarColdEmail(para: string, assunto: string, corpoTexto: string, opcoes?: { replyTo?: string }) {
+  const r = await ativo("email");
+  if (!r?.valores.apiKey) throw new EmailIndisponivel("E-mail não configurado (Conexões → E-mail).");
+  const { nomeSistema } = await configGeral();
+  const html = `<div style="font:15px/1.6 -apple-system,Segoe UI,sans-serif;color:#151515;max-width:560px;white-space:pre-wrap">${corpoTexto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>`;
+  const resp = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${r.valores.apiKey}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      from: String(r.valores.remetente || `${nomeSistema} <onboarding@resend.dev>`),
+      to: [para],
+      subject: assunto,
+      text: corpoTexto,
+      html,
+      ...(opcoes?.replyTo ? { reply_to: opcoes.replyTo } : {}),
+    }),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!resp.ok) throw new Error(`Resend respondeu ${resp.status}: ${(await resp.text()).slice(0, 200)}`);
+}
+
 /** Aviso para todos os usuários do painel (pagamento recebido etc.). */
 export async function enviarEmailAdmin(assunto: string, html: string) {
   const usuarios = await db.usuario.findMany({ select: { email: true } });

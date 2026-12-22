@@ -1,11 +1,14 @@
+import { AcoesOutreachUgc } from "@/components/acoes-outreach-ugc";
+import { CalendarioLead } from "@/components/calendario-lead";
 import { CampoCidade } from "@/components/campo-cidade";
 import { AtSign, Cloud, ExternalLink, Globe, MapPin, Pencil, Phone, Rocket, Star } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { anotar, apagarNegocio, criarPrevia, editarNegocio, mudarEtapa, novaCobranca, publicarPreviaEmProducao, publicarPreviaNoPages, salvarEdicaoPrevia, statusPrevia } from "@/acoes/operacao";
+import { anotar, apagarNegocio, criarPrevia, criarPreviaRapida, editarNegocio, mudarEtapa, novaCobranca, publicarPreviaEmProducao, publicarPreviaNoPages, salvarDiagnosticoUgc, salvarEdicaoPrevia, statusPrevia } from "@/acoes/operacao";
 import { Confirmar, Copiar, Enviar, Form } from "@/components/cliente";
 import { EditarPrevia, type CampoEdicaoPrevia } from "@/components/editar-previa";
+import { BotaoVerificarSite } from "@/components/verificar-site-btn";
 import { Expansivel, Gaveta } from "@/components/gaveta";
 import { CamposPrevia } from "@/components/gerar-previa";
 import { Icone } from "@/components/icones";
@@ -14,6 +17,7 @@ import { ativo, enderecoPublico } from "@/lib/config";
 import { configPages, sanitizarProjeto } from "@/lib/cloudflare-pages";
 import { db } from "@/lib/db";
 import { AGENTES, brl, ETAPAS, MOTIVOS, NOME_ETAPA, NOME_MOTIVO, ordemEtapa, type Etapa, type Motivo } from "@/lib/etapas";
+import { calcularCadenciaLead } from "@/lib/cadencia";
 import { aplicarTrocas, marcacoes, preencher, valoresDoNegocio, VARIAVEIS, type Troca } from "@/lib/modelos";
 import { numeroLegivel } from "@/lib/telefone";
 
@@ -42,6 +46,17 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
   const mensagens = n.eventos.filter((e) => e.tipo === "MENSAGEM_ENVIADA" || e.tipo === "RESPOSTA_RECEBIDA");
   const ultimas = mensagens.slice(0, 3).reverse();
   const etapaIdx = ordemEtapa(n.etapa);
+  const cadencia = calcularCadenciaLead({
+    id: n.id,
+    nome: n.nome,
+    etapa: n.etapa,
+    idioma: n.idioma,
+    contatadoEm: n.contatadoEm,
+    etapaEm: n.etapaEm,
+    emailContato: n.emailContato,
+    instagram: n.instagram,
+    eventos: n.eventos,
+  });
 
   return (
     <>
@@ -81,6 +96,7 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
             <Link href={`/conversas?n=${n.id}`} className="btn btn-acao">
               <Icone nome="conversas" /> Conversar
             </Link>
+            <BotaoVerificarSite negocioId={n.id} />
             <Gaveta rotulo="Gerar prévia" icone="previas" botao="btn btn-linha" titulo="Gerar prévia" descricao="Os dados do negócio entram sozinhos. Campos próprios do modelo aparecem abaixo.">
               <Form acao={criarPrevia.bind(null, n.id)} fecharAoSalvar>
                 <CamposPrevia modelos={listaModelos} />
@@ -181,7 +197,14 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
 
           {/* prévias */}
           <section>
-            <h2 className="mb-3 text-[17px]">Prévias</h2>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-[17px]">Prévias</h2>
+              <Form acao={criarPreviaRapida.bind(null, n.id)} className="contents">
+                <Enviar className="btn btn-acao btn-sm" pendente="Criando…">
+                  Criar prévia ({n.idioma === "en" ? "EN" : "PT"})
+                </Enviar>
+              </Form>
+            </div>
             {n.previas.length ? (
               <ul className="escalonado grid gap-4 sm:grid-cols-2">
                 {n.previas.map((p) => {
@@ -344,7 +367,14 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
                 })}
               </ul>
             ) : (
-              <p className="caixa px-5 py-6 text-[14px] text-tinta-3">Nenhuma prévia. Use “Gerar prévia” lá em cima.</p>
+              <div className="caixa flex flex-wrap items-center justify-between gap-3 px-5 py-5 text-[14px] text-tinta-3">
+                <span>Nenhuma prévia ainda. Crie em 1 clique com o modelo {n.idioma === "en" ? "EN" : "PT"}.</span>
+                <Form acao={criarPreviaRapida.bind(null, n.id)} className="contents">
+                  <Enviar className="btn btn-acao btn-sm" pendente="Criando…">
+                    Criar prévia agora
+                  </Enviar>
+                </Form>
+              </div>
             )}
           </section>
 
@@ -456,6 +486,17 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
               <Campo rotulo="Site">
                 <input name="site" defaultValue={n.site ?? ""} className="campo" />
               </Campo>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Campo rotulo="E-mail de contato">
+                  <input name="emailContato" defaultValue={n.emailContato ?? ""} className="campo" />
+                </Campo>
+                <Campo rotulo="Idioma">
+                  <select name="idioma" defaultValue={n.idioma || "pt"} className="campo">
+                    <option value="pt">PT-BR (BRL)</option>
+                    <option value="en">EN (USD)</option>
+                  </select>
+                </Campo>
+              </div>
               <Campo rotulo="Observações">
                 <textarea name="observacoes" defaultValue={n.observacoes ?? ""} rows={3} className="campo" />
               </Campo>
@@ -464,6 +505,95 @@ export default async function Negocio({ params }: { params: Promise<{ id: string
               </div>
             </Form>
           </Expansivel>
+
+          <section className="caixa p-5">
+            <h2 className="mb-1 text-[17px]">Problemas iniciais &amp; Diagnóstico UGC</h2>
+            <p className="mb-3 text-[13px] text-tinta-3">
+              Falhas detectadas na Meta Ad Library, produto alvo e os 3 hooks que alimentam a prévia.
+            </p>
+            {(() => {
+              let hooks: Array<{ hook?: string }> = [];
+              if (n.hooksJson) {
+                try {
+                  const p = JSON.parse(n.hooksJson);
+                  if (Array.isArray(p)) hooks = p;
+                } catch {
+                  /* ignora */
+                }
+              }
+              return (
+                <Form acao={salvarDiagnosticoUgc.bind(null, n.id)} className="grid gap-3">
+                  <Campo rotulo="Problemas iniciais encontrados nos anúncios">
+                    <textarea
+                      name="diagnosticoAds"
+                      defaultValue={n.diagnosticoAds ?? ""}
+                      rows={3}
+                      className="campo"
+                      placeholder="Ex.: Maioria estático/catálogo, sem gancho nos primeiros 3s..."
+                    />
+                  </Campo>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Campo rotulo="Produto alvo">
+                      <input name="produtoAlvo" defaultValue={n.produtoAlvo ?? ""} className="campo" placeholder="Ex.: Sérum Vitamina C" />
+                    </Campo>
+                    <Campo rotulo="Anúncios ativos (aprox.)">
+                      <input name="qtdAnunciosAtivos" type="number" min={0} defaultValue={n.qtdAnunciosAtivos ?? ""} className="campo num" />
+                    </Campo>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Campo rotulo="Link Meta Ad Library">
+                      <input name="adLibraryUrl" defaultValue={n.adLibraryUrl ?? ""} className="campo" placeholder="https://www.facebook.com/ads/library/..." />
+                    </Campo>
+                    <Campo rotulo="Vídeo-teste exclusivo (URL — Passo 2)">
+                      <input name="videoTesteUrl" defaultValue={n.videoTesteUrl ?? ""} className="campo" placeholder="https://..." />
+                    </Campo>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <Campo rotulo="Hook 1 — Dor">
+                      <input name="hook1" defaultValue={hooks[0]?.hook ?? ""} className="campo" />
+                    </Campo>
+                    <Campo rotulo="Hook 2 — Curiosidade">
+                      <input name="hook2" defaultValue={hooks[1]?.hook ?? ""} className="campo" />
+                    </Campo>
+                    <Campo rotulo="Hook 3 — Mito">
+                      <input name="hook3" defaultValue={hooks[2]?.hook ?? ""} className="campo" />
+                    </Campo>
+                  </div>
+                  <div>
+                    <Enviar>Salvar diagnóstico</Enviar>
+                  </div>
+                </Form>
+              );
+            })()}
+          </section>
+
+          <CalendarioLead
+            negocioId={n.id}
+            nome={n.nome}
+            etapa={n.etapa}
+            idioma={n.idioma}
+            contatadoEm={n.contatadoEm ? n.contatadoEm.toISOString() : null}
+            etapaEm={n.etapaEm ? n.etapaEm.toISOString() : null}
+            emailContato={n.emailContato}
+            instagram={n.instagram}
+            eventos={n.eventos.map((e) => ({
+              tipo: e.tipo,
+              texto: e.texto,
+              criadoEm: e.criadoEm.toISOString(),
+            }))}
+          />
+
+          <AcoesOutreachUgc
+            negocioId={n.id}
+            nome={n.nome}
+            idioma={n.idioma}
+            emailContato={n.emailContato}
+            instagram={n.instagram}
+            produtoAlvo={n.produtoAlvo}
+            diagnosticoAds={n.diagnosticoAds}
+            linkPrevia={n.previas[0]?.linkPublico || (n.previas[0] ? `${base}/p/${n.previas[0].slug}` : null)}
+            etapaInicial={cadencia.proximoPasso?.passo ?? "touch1"}
+          />
 
           <Expansivel icone="escudo" titulo="Zona de perigo" resumo="Apagar o negócio e tudo dele" acao="Abrir">
             <form action={apagarNegocio.bind(null, n.id)}>
