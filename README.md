@@ -26,9 +26,9 @@ Acha o negócio, gera a prévia, conversa no WhatsApp, rastreia o clique e cobra
 
 </div>
 
-## ✨ Sobre esta variação (`kauabsousatech/garimpo-ugc`)
+## ✨ Sobre este fork (`kauabsousatech/garimpo-ugc`)
 
-Esta variação open source é baseada no projeto original [`matheusmongarde/garimpo`](https://github.com/matheusmongarde/garimpo) e adiciona adaptações voltadas para **prospecção e produção de criativos AI UGC Ads**, fechamento com contrato e operação local:
+Este fork open source é baseado no projeto original [`matheusmongarde/garimpo`](https://github.com/matheusmongarde/garimpo) e adiciona adaptações voltadas para **prospecção e produção de criativos AI UGC Ads**, fechamento com contrato e operação local:
 
 - **Skill de AI UGC Ads (`skills/10-especialista-nichos-ugc/`):**
   - Playbook de criativos AI UGC para Beleza/Skincare e Saúde/Suplementos (PT-BR e EN), incluindo arquitetura de hooks e retenção, formatos sem uncanny valley (*Hands-Only POV*, híbrido `1-3-2-4` e documental), pipeline Muse e checklist de QC.
